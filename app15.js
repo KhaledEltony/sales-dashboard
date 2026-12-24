@@ -375,7 +375,7 @@ function cmpData(){
 function gcell(g){ return '<div class="n num '+(g==null?'':(g>=0?'up':'down'))+'">'+(g==null?'\u2014':pct(g))+'</div>'; }
 function cmpCard(k,v){ return '<div class="bigcard"><span class="k">'+esc(k)+'</span><span class="v num">'+esc(v)+'</span></div>'; }
 function cmpGcell(g){ var t=(g==null?'\u2014':pct(g)), c=(g==null?'':(g>=0?'up':'down'));
-  return '<div class="n num gcell '+c+'"><span dir="ltr">'+t+'</span></div>'; }
+  return '<div class="n num gcell '+c+'"><span dir="'+(state.lang==='ar'?'rtl':'ltr')+'">'+t+'</span></div>'; }
 function cmpHead4(a,b){ return '<div class="phead"><div class="mcell">'+esc(T('catCol'))+'</div><div class="n">'+esc(a)+'</div><div class="n">'+esc(b)+'</div><div class="n">'+esc(T('growthPct'))+'</div></div>'; }
 function cmpSum(c){
   var gv=gcv(c.t1.v,c.t2.v), gq=gcv(c.t1.q,c.t2.q);
