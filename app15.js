@@ -16,7 +16,7 @@ var L={
    cats:'categories',dlDone:'File downloaded',refreshed:'Refreshed',parsed:'Rows',needFile:'Choose a file first',badFile:'Cannot read this file',sharing:'Image downloaded'},
  ar:{title:'الشيبمنتات',channel:'قناة البيع',items:'الأصناف',year:'السنة',allYears:'كل السنوات',yearsN:function(n){return n+' سنوات';},allItems:'كل الأصناف',itemsN:function(n){return n+' أصناف';},
    download:'تحميل ملف',share:'مشاركة الصورة',choose:'اختيار ملف',from:'من',to:'إلى',growth:'النمو',
-   shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',colS:'الشيبمنتات',colQ:'الكمية',colV:'القيمة',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'مشاركة',upload:'رفع ملف',vsPrev:'مقابل الفترة السابقة',hS:'شيبمنت',hQ:'كمية',hV:'قيمة',editQ:'تأكيد التعديل؟',editA:'تأكيد',editC:'إلغاء',compact:'عرض مكثّف',vsPrevShort:'مقابل الفترة السابقة',vsYoY:'مقابل نفس الفترة من العام الماضي',vsYoYShort:'مقابل العام الماضي',vsMonthYoY:'مقابل نفس الشهر من العام الماضي',vsPrevDay:'مقابل اليوم السابق',vsYearsN:function(n){return n===2?'مقابل السنتين السابقين':'مقابل '+n+' أعوام سابقة';},month:'الشهر',day:'التاريخ',unitQty:'علبة',
+   shipments:'عدد الشيبمنتات',qty:'الكمية الخارجة',value:'القيمة (دينار)',colS:'الشيبمنتات',colQ:'الكمية',colV:'القيمة',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'مشاركة',upload:'رفع ملف',vsPrev:'مقابل الفترة السابقة',hS:'شيبمنت',hQ:'كمية',hV:'قيمة',editQ:'تأكيد التعديل؟',editA:'تأكيد',editC:'إلغاء',compact:'عرض مكثّف',vsPrevShort:'مقابل الفترة السابقة',vsYoY:'مقابل نفس الفترة من العام الماضي',vsYoYShort:'مقابل العام الماضي',vsMonthYoY:'مقابل نفس الشهر من العام الماضي',vsPrevDay:'مقابل اليوم السابق',vsYearsN:function(n){return n===2?'مقابل السنتين السابقين':'مقابل '+n+' أعوام سابقة';},month:'الشهر',day:'التاريخ',unitQty:'علبة',
    unitVal:'د.ع',unitDoc:'مستند تسليم',total:'الإجمالي',none:'—',nodata:'لا توجد بيانات',clear:'مسح البيانات',all:'الكل',clearBtn:'مسح',
    cats:'أصناف',dlDone:'تم تنزيل الملف',refreshed:'تم التحديث',parsed:'سطر',needFile:'اختر ملفاً أولاً',badFile:'تعذر قراءة الملف',sharing:'تم تنزيل الصورة'}
 };
@@ -328,9 +328,9 @@ function render(){
     return '<span class="gv '+cls+'">'+head+' <i>'+lbl+'</i></span>';
   }
   el('cards').innerHTML=
-    '<div class="bigcard"><span class="v num">'+fmt(a.total.trucks)+'</span>'+(pg?gline(a.total.trucks,pg.base.trucks):'')+'</div>'+
-    '<div class="bigcard"><span class="v num">'+fmt(a.total.qty)+'</span>'+(pg?gline(a.total.qty,pg.base.qty):'')+'</div>'+
-    '<div class="bigcard"><span class="v num">'+fmt(a.total.val)+'</span>'+(pg?gline(a.total.val,pg.base.val):'')+'</div>';
+    '<div class="bigcard"><span class="k">'+esc(T('shipments'))+'</span><span class="v num">'+fmt(a.total.trucks)+'</span>'+(pg?gline(a.total.trucks,pg.base.trucks):'')+'</div>'+
+    '<div class="bigcard"><span class="k">'+esc(T('qty'))+'</span><span class="v num">'+fmt(a.total.qty)+'</span>'+(pg?gline(a.total.qty,pg.base.qty):'')+'</div>'+
+    '<div class="bigcard"><span class="k">'+esc(T('value'))+'</span><span class="v num">'+fmt(a.total.val)+'</span>'+(pg?gline(a.total.val,pg.base.val):'')+'</div>';
   var html='<div class="gbasis">'+esc(T('growth')+' \u2014 '+T('month')+' '+T('vsMonthYoY')+' \u00b7 '+T('day')+' '+T('vsPrevDay'))+'</div>'+
     '<div class="pivot">'+
     '<div class="phead"><div class="mcell">'+T('month')+'</div><div class="n">'+T('hS')+'</div><div class="n">'+T('hQ')+'</div><div class="n">'+T('hV')+'</div><div class="n">'+T('growth')+'</div></div>';
