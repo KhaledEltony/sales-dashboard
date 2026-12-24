@@ -11,12 +11,12 @@ var CH_AR={all:'الكل',obour:'العبور',direct:'بيع مباشر',retail
 var L={
  en:{title:'Shipments',channel:'Sales channel',items:'Items',year:'Year',allYears:'All years',yearsN:function(n){return n+' years';},allItems:'All items',itemsN:function(n){return n+' items';},
    download:'Download',share:'Share image',choose:'Choose file',from:'From',to:'to',growth:'Growth',
-   shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',colS:'Shipments',colQ:'Qty',colV:'Value',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'Share',upload:'Upload',vsPrev:'vs previous period',hS:'Ship.',hQ:'Qty',hV:'Value',editQ:'Apply this change?',editA:'Apply',editC:'Cancel',compact:'Compact view',vsPrevShort:'vs prev period',vsYoY:'vs same period last year',vsYoYShort:'vs last year',month:'Month',day:'Date',unitQty:'boxes',
+   shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',colS:'Shipments',colQ:'Qty',colV:'Value',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'Share',upload:'Upload',vsPrev:'vs previous period',hS:'Ship.',hQ:'Qty',hV:'Value',editQ:'Apply this change?',editA:'Apply',editC:'Cancel',compact:'Compact view',vsPrevShort:'vs prev period',vsYoY:'vs same period last year',vsYoYShort:'vs last year',vsMonthYoY:'vs same month last year',vsPrevDay:'vs previous day',vsYearsN:function(n){return 'vs previous '+n+' years';},month:'Month',day:'Date',unitQty:'boxes',
    unitVal:'IQD',unitDoc:'delivery documents',total:'Total',none:'—',nodata:'No data',clear:'Clear data',all:'All',clearBtn:'Clear',
    cats:'categories',dlDone:'File downloaded',refreshed:'Refreshed',parsed:'Rows',needFile:'Choose a file first',badFile:'Cannot read this file',sharing:'Image downloaded'},
  ar:{title:'الشيبمنتات',channel:'قناة البيع',items:'الأصناف',year:'السنة',allYears:'كل السنوات',yearsN:function(n){return n+' سنوات';},allItems:'كل الأصناف',itemsN:function(n){return n+' أصناف';},
    download:'تحميل ملف',share:'مشاركة الصورة',choose:'اختيار ملف',from:'من',to:'إلى',growth:'النمو',
-   shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',colS:'الشيبمنتات',colQ:'الكمية',colV:'القيمة',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'مشاركة',upload:'رفع ملف',vsPrev:'مقابل الفترة السابقة',hS:'شيبمنت',hQ:'كمية',hV:'قيمة',editQ:'تأكيد التعديل؟',editA:'تأكيد',editC:'إلغاء',compact:'عرض مكثّف',vsPrevShort:'مقابل الفترة السابقة',vsYoY:'مقابل نفس الفترة من العام الماضي',vsYoYShort:'مقابل العام الماضي',month:'الشهر',day:'التاريخ',unitQty:'علبة',
+   shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',colS:'الشيبمنتات',colQ:'الكمية',colV:'القيمة',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'مشاركة',upload:'رفع ملف',vsPrev:'مقابل الفترة السابقة',hS:'شيبمنت',hQ:'كمية',hV:'قيمة',editQ:'تأكيد التعديل؟',editA:'تأكيد',editC:'إلغاء',compact:'عرض مكثّف',vsPrevShort:'مقابل الفترة السابقة',vsYoY:'مقابل نفس الفترة من العام الماضي',vsYoYShort:'مقابل العام الماضي',vsMonthYoY:'مقابل نفس الشهر من العام الماضي',vsPrevDay:'مقابل اليوم السابق',vsYearsN:function(n){return n===2?'مقابل العامين السابقين':'مقابل '+n+' أعوام سابقة';},month:'الشهر',day:'التاريخ',unitQty:'علبة',
    unitVal:'د.ع',unitDoc:'مستند تسليم',total:'الإجمالي',none:'—',nodata:'لا توجد بيانات',clear:'مسح البيانات',all:'الكل',clearBtn:'مسح',
    cats:'أصناف',dlDone:'تم تنزيل الملف',refreshed:'تم التحديث',parsed:'سطر',needFile:'اختر ملفاً أولاً',badFile:'تعذر قراءة الملف',sharing:'تم تنزيل الصورة'}
 };
@@ -209,8 +209,8 @@ function agg(ch){
   list.sort(function(a,b){ return a.key<b.key?-1:1; });
   for(var i2=0;i2<list.length;i2++){
     var mo2=list[i2], pyv=allYM[(mo2.y-1)+'-'+mo2.key.slice(5)];
-    if(pyv>0){ mo2.growth=((mo2.val-pyv)/pyv*100); mo2.yoy=true; }
-    else if(i2>0){ var prev=list[i2-1].val; mo2.growth= prev>0?((mo2.val-prev)/prev*100):null; }
+    mo2.growth = (pyv>0)?((mo2.val-pyv)/pyv*100):null;
+    mo2.yoy = (pyv>0);
   }
   list.sort(function(a,b){ return a.key<b.key?1:-1; });
   return {total:{val:tot.val,qty:tot.qty,trucks:Object.keys(tot.docs).length,lines:tot.n},
@@ -238,8 +238,8 @@ function applyOvr(a){
   for(var i2=0;i2<a.months.length;i2++){ a.total.val+=a.months[i2].val; a.total.qty+=a.months[i2].qty; }
   a.total.trucks=Math.max(0,a.total.trucks+dtot);
   for(var i3=0;i3<a.months.length;i3++){
-    var m3=a.months[i3], p=a.months[i3+1];
-    m3.growth=(p&&p.val>0)?((m3.val-p.val)/p.val*100):null;
+    var m3=a.months[i3], pyv3=a.allYM[(m3.y-1)+'-'+m3.key.slice(5)];
+    m3.growth=(pyv3>0)?((m3.val-pyv3)/pyv3*100):null;
   }
   var ks2=Object.keys(dv).sort(), dg={};
   for(var k3=0;k3<ks2.length;k3++){
@@ -269,22 +269,26 @@ function sumRange(f,t,ignoreYear){
   s.trucks=Object.keys(s.docs).length;
   return s;
 }
+function isoYearBackN(iso,n){ var d=new Date(iso+'T00:00:00Z'); d.setUTCFullYear(d.getUTCFullYear()-n); return d.toISOString().slice(0,10); }
 function periodGrowth(){
   if(!DATA||!DATA.rows.length) return null;
-  var min=null,max=null;
+  var min=null,max=null,ys={},n=0;
   for(var i=0;i<DATA.rows.length;i++){
     var r=DATA.rows[i]; if(!inScope(r)) continue;
     var ds=DATA.dates[r[0]];
     if(min===null||ds<min) min=ds;
     if(max===null||ds>max) max=ds;
+    var y=ds.slice(0,4); if(!ys[y]){ ys[y]=1; n++; }
   }
   if(!min) return null;
   var days=Math.round((Date.parse(max)-Date.parse(min))/86400000)+1;
-  var py=sumRange(isoYearBack(min),isoYearBack(max),true);
-  var useYoY=(py.val>0||py.qty>0||py.trucks>0);
-  var base=useYoY?py:sumRange(isoAdd(min,-days),isoAdd(min,-1),true);
-  function pc(c,b){ return b>0?((c-b)/b*100):null; }
-  return {days:days,label:useYoY?'yoy':'prev',base:base,from:min,to:max};
+  var back=n>0?n:1;
+  var base=sumRange(isoYearBackN(min,back),isoYearBackN(max,back),true);
+  return {days:days,yearsBack:back,label:(back===1?'yoy':'ny'),base:base,from:min,to:max};
+}
+function growthLabel(pg){
+  if(!pg) return '';
+  return (pg.yearsBack===1)?T('vsYoYShort'):T('vsYearsN')(pg.yearsBack);
 }
 function growthPct(cur,base){ return base>0?((cur-base)/base*100):null; }
 function totalGrowth(a){
@@ -313,19 +317,20 @@ function render(){
   var pg=periodGrowth();
   if(pg&&pg.from){ from=pg.from; to=pg.to; }
   var g=pg?growthPct(a.total.val,pg.base.val):null;
-  var gLbl=pg?(pg.label==='yoy'?T('vsYoYShort'):T('vsPrevShort')):'';
+  var gLbl=growthLabel(pg);
   el('period').innerHTML='<span>'+T('from')+' '+esc(dstr(from))+' '+T('to')+' '+esc(dstr(to))+'</span>'+
     '<span class="gchip '+(g==null?'':(g>=0?'up':'down'))+'">'+T('growth')+': '+(g==null?'—':pct(g))+(gLbl?' '+gLbl:'')+'</span>';
   function gline(cur,base){
     var v=pg?growthPct(cur,base):null;
     if(v==null) return '';
-    return '<span class="gv '+(v>=0?'up':'down')+'">'+(v>=0?'\u25b2':'\u25bc')+' '+pct0(v)+' <i>'+(pg.label==='yoy'?T('vsYoYShort'):T('vsPrevShort'))+'</i></span>';
+    return '<span class="gv '+(v>=0?'up':'down')+'">'+(v>=0?'\u25b2':'\u25bc')+' '+pct0(v)+' <i>'+growthLabel(pg)+'</i></span>';
   }
   el('cards').innerHTML=
     '<div class="bigcard"><span class="v num">'+fmt(a.total.trucks)+'</span>'+(pg?gline(a.total.trucks,pg.base.trucks):'')+'</div>'+
     '<div class="bigcard"><span class="v num">'+fmt(a.total.qty)+'</span>'+(pg?gline(a.total.qty,pg.base.qty):'')+'</div>'+
     '<div class="bigcard"><span class="v num">'+fmt(a.total.val)+'</span>'+(pg?gline(a.total.val,pg.base.val):'')+'</div>';
-  var html='<div class="pivot">'+
+  var html='<div class="gbasis">'+esc(T('growth')+' \u2014 '+T('month')+' '+T('vsMonthYoY')+' \u00b7 '+T('day')+' '+T('vsPrevDay'))+'</div>'+
+    '<div class="pivot">'+
     '<div class="phead"><div class="mcell">'+T('month')+'</div><div class="n">'+T('hS')+'</div><div class="n">'+T('hQ')+'</div><div class="n">'+T('hV')+'</div><div class="n">'+T('growth')+'</div></div>';
   for(var mi=0;mi<a.months.length;mi++){
     var m=a.months[mi], open=!!state.open[m.key];
@@ -352,21 +357,25 @@ function render(){
 }
 function fitKpis(){
   var vs=document.querySelectorAll('.hero .bigcard .v');
-  for(var i=0;i<vs.length;i++){
-    var v=vs[i];
-    v.style.fontSize='';
-    var base=parseFloat(window.getComputedStyle(v).fontSize)||30;
-    var avail=v.clientWidth;
-    if(!avail) continue;
-    var nat=v.scrollWidth;
-    if(nat<=avail+1) continue;
-    var size=Math.max(9,Math.floor(base*avail/nat*10)/10);
-    v.style.fontSize=size+'px';
-    var guard=0;
-    while(v.scrollWidth>avail+1&&size>9&&guard++<80){
-      size=Math.max(9,size-0.5);
-      v.style.fontSize=size+'px';
-    }
+  if(!vs.length) return;
+  var i,base=0,need=Infinity;
+  for(i=0;i<vs.length;i++){ vs[i].style.fontSize=''; }
+  for(i=0;i<vs.length;i++){
+    var v=vs[i], b=parseFloat(window.getComputedStyle(v).fontSize)||30;
+    if(b>base) base=b;
+    var a=v.clientWidth||0, nat=v.scrollWidth||0;
+    if(a>0&&nat>0){ var r=b*a/nat; if(r<need) need=r; }
+  }
+  if(!isFinite(need)||!base) return;
+  var size=Math.min(base,Math.floor(need*100)/100);
+  for(i=0;i<vs.length;i++) vs[i].style.fontSize=size+'px';
+  var guard=0;
+  while(guard++<40){
+    var over=false;
+    for(i=0;i<vs.length;i++){ if(vs[i].scrollWidth>vs[i].clientWidth+1){ over=true; break; } }
+    if(!over) break;
+    size=Math.max(9,size-0.5);
+    for(i=0;i<vs.length;i++) vs[i].style.fontSize=size+'px';
   }
 }
 function daysHTML(m){
@@ -504,7 +513,7 @@ function buildShareImage(){
       for(var j=0;j<ks.length;j++){ if(rows.length>=MAXROWS) break; rows.push({t:'d',m:m,dk:ks[j],d:m.days[ks[j]]}); }
     }
   }
-  var headH=214, figH=150, tabTop=headH+figH+16;
+  var headH=214, figH=150, capH=36, tabTop=headH+figH+16+capH;
   var W=1080, H=tabTop+56+rows.length*56+56+104;
   var c=document.createElement('canvas'); c.width=W; c.height=H;
   var x=c.getContext('2d');
@@ -532,22 +541,25 @@ function buildShareImage(){
     var gb=(i2===0)?pgb.trucks:(i2===1)?pgb.qty:pgb.val;
     if(gb!=null){
       x.fillStyle=gb>=0?'#1A9E4B':'#D70015'; x.font='700 19px '+FAM;
-      var gl=(gb>=0?'\u25b2 ':'\u25bc ')+'\u202A'+pct0(gb)+'\u202C'+' '+(pgImg.label==='yoy'?T('vsYoY'):T('vsPrev'));
+      var gl=(gb>=0?'\u25b2 ':'\u25bc ')+'\u202A'+pct0(gb)+'\u202C'+' '+growthLabel(pgImg);
       fitFont(x,gl,cw-24,'700',19,FAM); x.fillText(gl, tx, headH+132);
     }
   }
   x.textAlign=rtl?'right':'left';
   // table: plain rows, no card
   var ty=tabTop, tw=W-112, colG=104, colV=252, colQ=168, colT=124;
+  x.fillStyle='#8E8E93'; x.font='600 19px '+FAM; x.textAlign=rtl?'right':'left';
+  fitFont(x,T('growth')+' \u2014 '+T('month')+' '+T('vsMonthYoY')+' \u00b7 '+T('day')+' '+T('vsPrevDay'),tw,'600',19,FAM);
+  x.fillText(T('growth')+' \u2014 '+T('month')+' '+T('vsMonthYoY')+' \u00b7 '+T('day')+' '+T('vsPrevDay'),rtl?56+tw:56,ty+22);
   var xG=rtl?(56+colG-16):(56+tw-colG+16), xV=rtl?(56+colG+colV-16):(56+tw-colG-colV+16),
       xQ=rtl?(56+colG+colV+colQ-16):(56+tw-colG-colV-colQ+16), xS=rtl?(56+colG+colV+colQ+colT-16):(56+tw-colG-colV-colQ-colT+16),
       xM=rtl?(56+tw-24):56;
   x.fillStyle='#5B6478'; x.font='700 21px '+FAM; x.textAlign=rtl?'right':'left';
-  x.fillText(T('month'),xM,ty+30); x.fillText(T('colS'),xS,ty+30); x.fillText(T('colQ'),xQ,ty+30);
-  x.fillText(T('colV'),xV,ty+30); x.fillText(T('growth'),xG,ty+30);
-  x.strokeStyle='#DDE3EE'; x.lineWidth=2; x.beginPath(); x.moveTo(56,ty+44); x.lineTo(56+tw,ty+44); x.stroke();
+  x.fillText(T('month'),xM,ty+capH+30); x.fillText(T('colS'),xS,ty+capH+30); x.fillText(T('colQ'),xQ,ty+capH+30);
+  x.fillText(T('colV'),xV,ty+capH+30); x.fillText(T('growth'),xG,ty+capH+30);
+  x.strokeStyle='#DDE3EE'; x.lineWidth=2; x.beginPath(); x.moveTo(56,ty+capH+44); x.lineTo(56+tw,ty+capH+44); x.stroke();
   for(var j2=0;j2<rows.length;j2++){
-    var r=rows[j2], ry=ty+56+j2*56;
+    var r=rows[j2], ry=ty+capH+56+j2*56;
     var isMonth=(r.t==='m');
     if(isMonth){
       var mg=x.createLinearGradient(56,ry,56+tw,ry+56); mg.addColorStop(0,'#4C8DFF'); mg.addColorStop(1,'#0A5BFF');
