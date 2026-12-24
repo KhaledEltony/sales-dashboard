@@ -216,3 +216,7 @@ html[dir="rtl"] .hrow .catpanel{right:0;left:auto}
 .bigcard .gv{display:block;margin-top:5px;font-size:9.5px;font-weight:800;color:rgba(255,255,255,.95);letter-spacing:.1px}
 .bigcard .gv i{font-style:normal;font-weight:600;opacity:.85}
 .bigcard .gv.down{color:#FFD9D9}
+/* v15: keep the one-line legend readable at 390px */
+.legendline{gap:8px}
+.legendline .lg{font-size:8.8px;letter-spacing:-.1px}
+.sharemini{padding:7px 13px;font-size:11px}
