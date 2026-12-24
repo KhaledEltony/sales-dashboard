@@ -1042,5 +1042,5 @@ async function boot(){
   el('themeBtn').textContent=(cur==='dark')?'☀️':'🌙';
 }
 document.addEventListener('DOMContentLoaded',function(){ bindUI(); boot(); });
-window.buildShareImage=buildShareImage;
+window.buildShareImage=buildShareImage; window.buildCmpImage=buildCmpImage;
 })();
