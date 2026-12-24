@@ -196,61 +196,65 @@ function render(){
   }
   var avg=a.total.qty?(a.total.val/a.total.qty):0;
   var html='';
+  // three headline cards: shipments, quantity, value
+  html+='<div class="cards3">'+
+    '<div class="bigcard"><span class="k">الشيبمنتات</span><span class="v num">'+fmt(a.total.trucks)+'</span><span class="u">مستند تسليم مميز</span></div>'+
+    '<div class="bigcard"><span class="k">إجمالي الكمية</span><span class="v num">'+fmt(a.total.qty)+'</span><span class="u">علبة كما هي في SAP</span></div>'+
+    '<div class="bigcard"><span class="k">إجمالي القيمة</span><span class="v num">'+fmt(a.total.val)+'</span><span class="u">دينار عراقي</span></div>'+
+  '</div>';
   html+='<div class="card">'+
     '<div class="sumhead"><h2>ملخص الفترة'+(state.channel==='all'?'':' — '+CH[state.channel])+'</h2><span class="period">'+esc(periodTxt)+'</span></div>'+
-    '<div class="big"><span class="k">إجمالي القيمة</span><span class="v num">'+fmt(a.total.val)+'</span><span class="u">دينار عراقي</span></div>'+
-    '<div class="big"><span class="k">إجمالي الكمية</span><span class="v num">'+fmt(a.total.qty)+'</span><span class="u">علبة (وحدة البيع كما هي في SAP)</span></div>'+
-    '<div class="grid2">'+
-      '<div class="mini"><span class="k">الشيبمنتات (سيارات)</span><span class="v num">'+fmt(a.total.trucks)+'</span><span class="s">مستند تسليم مميز</span></div>'+
+    '<div class="grid3">'+
       '<div class="mini"><span class="k">متوسط سعر العلبة</span><span class="v num">'+fmt(avg)+'</span><span class="s">د.ع</span></div>'+
       '<div class="mini"><span class="k">عدد السطور</span><span class="v num">'+fmt(a.total.lines)+'</span><span class="s">سطر صنف</span></div>'+
-      '<div class="mini"><span class="k">النمو السنوي</span><span class="v num">'+(gTot==null?'—':pct(gTot))+'</span><span class="s">'+(gTot==null?'يحتاج بيانات السنة السابقة':'مقارنة بنفس الفترة')+'</span></div>'+
+      '<div class="mini"><span class="k">النمو السنوي</span><span class="v num">'+(gTot==null?'—':pct(gTot))+'</span><span class="s">'+(gTot==null?'يحتاج بيانات 2025':'مقارنة بنفس الفترة')+'</span></div>'+
     '</div></div>';
 
-  html+='<h2 class="sec">الشهور</h2><div class="months">';
+  html+='<h2 class="sec">الشهور</h2><div class="pivot">'+
+    '<div class="phead"><div class="mcell">الشهر</div><div class="n">شيبمنت</div><div class="n">الكمية</div><div class="n">القيمة (د.ع)</div></div>';
   for(var mi=0;mi<a.months.length;mi++){
     var m=a.months[mi];
     var open=!!state.open[m.key];
     var gTxt=(m.growth==null)?'—':pct(m.growth);
-    var gCls=(m.growth==null)?'':(m.growth>=0?'up':'down');
-    var mAvg=m.qty?m.val/m.qty:0;
-    html+='<div class="m'+(open?' open':'')+'" data-k="'+m.key+'">'+
-      '<button class="mhead" data-k="'+m.key+'">'+
-        '<div class="mtop"><div class="mname">'+MONTHS_AR[m.mi]+'<span>'+m.y+'</span></div>'+
-        '<span class="growth '+gCls+'">'+(m.growth==null?'النمو —':gTxt)+'</span><span class="plus">+</span></div>'+
-        '<div class="mval num">'+fmt(m.val)+'<small>د.ع</small></div>'+
-        '<div class="mmeta"><span>الكمية <b class="num">'+fmt(m.qty)+'</b> علبة</span>'+
-          '<span>الشيبمنتات <b class="num">'+fmt(m.trucks)+'</b></span>'+
-          '<span>متوسط العلبة <b class="num">'+fmt(mAvg)+'</b> د.ع</span></div>'+
+    var gCls=(m.growth==null)?'':' '+(m.growth>=0?'up':'down');
+    html+='<div class="mblock'+(open?' open':'')+'" data-k="'+m.key+'">'+
+      '<button class="prow mrow" data-k="'+m.key+'">'+
+        '<div class="mcell"><span class="cv">'+(open?'▾':'▸')+'</span>'+MONTHS_AR[m.mi]+' <span class="yr">'+m.y+'</span><em class="g'+gCls+'">'+gTxt+'</em></div>'+
+        '<div class="n num">'+fmt(m.trucks)+'</div>'+
+        '<div class="n num">'+fmt(m.qty)+'</div>'+
+        '<div class="n num val">'+fmt(m.val)+'</div>'+
       '</button>'+
-      '<div class="mbody">'+daysHTML(m)+'</div></div>';
+      '<div class="days">'+daysHTML(m)+'</div>'+
+    '</div>';
   }
   html+='</div>';
   html+='<p class="note">النمو السنوي يظهر «—» لحد ما تتوفر بيانات نفس الشهور من السنة السابقة؛ أول ما تتحمّل سنة 2025 يتحسب تلقائياً. الشيبمنتات = عدد مستندات التسليم المميزة. الكميات بالعلبة كما هي في SAP بدون تحويل.</p>';
   box.innerHTML=html;
 
-  // bind
-  var heads=box.querySelectorAll('.mhead');
-  for(var h=0;h<heads.length;h++){
-    heads[h].addEventListener('click',function(){
+  // bind month toggle
+  var rows=box.querySelectorAll('.mrow');
+  for(var h=0;h<rows.length;h++){
+    rows[h].addEventListener('click',function(){
       var k=this.getAttribute('data-k');
-      if(state.open[k]) delete state.open[k]; else state.open[k]=1;
-      var card=this.parentNode; card.classList.toggle('open');
+      var blk=this.parentNode;
+      var on=blk.classList.toggle('open');
+      if(on) state.open[k]=1; else delete state.open[k];
+      var cv=this.querySelector('.cv'); if(cv) cv.textContent=on?'▾':'▸';
     });
   }
   var cb=el('clearBtn'); if(cb) cb.addEventListener('click',clearData);
 }
 function daysHTML(m){
   var keys=Object.keys(m.days).sort();
-  if(!keys.length) return '<div class="drow">لا توجد بيانات</div>';
-  var h='<div class="drow dhead"><div>اليوم</div><div class="v">القيمة (د.ع)</div><div class="q">الكمية</div><div class="t">شيبمنت</div></div>';
+  if(!keys.length) return '<div class="prow"><div class="mcell">لا توجد بيانات</div></div>';
+  var h='';
   for(var i=0;i<keys.length;i++){
     var dk=keys[i], d=m.days[dk];
     var dt=new Date(Date.UTC(m.y,m.mi,+dk));
-    h+='<div class="drow"><div class="d">'+dk+'<em>'+WD[dt.getUTCDay()]+'</em></div>'+
-      '<div class="v num">'+fmt(d.val)+'</div>'+
-      '<div class="q num">'+fmt(d.qty)+'</div>'+
-      '<div class="t num">'+Object.keys(d.docs).length+'</div></div>';
+    h+='<div class="prow drowp"><div class="mcell"><b class="num">'+dk+'</b> <span class="wd">'+WD[dt.getUTCDay()]+'</span></div>'+
+      '<div class="n num">'+Object.keys(d.docs).length+'</div>'+
+      '<div class="n num">'+fmt(d.qty)+'</div>'+
+      '<div class="n num val">'+fmt(d.val)+'</div></div>';
   }
   return h;
 }
@@ -313,10 +317,109 @@ async function clearData(){
   state.open={}; if(DATA) openCurrentMonth(); render();
   toast('تم المسح');
 }
+
+/* ---------- share image ---------- */
+function roundRect(x,rx,ry,rw,rh,r){
+  if(x.roundRect){ x.beginPath(); x.roundRect(rx,ry,rw,rh,r); return; }
+  x.beginPath();
+  x.moveTo(rx+r,ry); x.lineTo(rx+rw-r,ry); x.quadraticCurveTo(rx+rw,ry,rx+rw,ry+r);
+  x.lineTo(rx+rw,ry+rh-r); x.quadraticCurveTo(rx+rw,ry+rh,rx+rw-r,ry+rh);
+  x.lineTo(rx+r,ry+rh); x.quadraticCurveTo(rx,ry+rh,rx,ry+rh-r);
+  x.lineTo(rx,ry+r); x.quadraticCurveTo(rx,ry,rx+r,ry); x.closePath();
+}
+function fitFont(x,text,maxW,weight,size,family){
+  var s=size;
+  do{ x.font=weight+' '+s+'px '+family; if(x.measureText(text).width<=maxW) break; s-=2; }while(s>10);
+  return s;
+}
+function buildShareImage(){
+  var a=agg(state.channel);
+  var meta=DATA.meta||{};
+  var ds=DATA.dates.slice().sort();
+  var from=meta.from||ds[0], to=meta.to||ds[ds.length-1];
+  var W=1080, rowsN=a.months.length, H=556+60+rowsN*58+80;
+  var c=document.createElement('canvas'); c.width=W; c.height=H;
+  var x=c.getContext('2d');
+  var FAM='-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,Arial';
+  x.fillStyle='#f2f2f7'; x.fillRect(0,0,W,H);
+  x.direction='rtl'; x.textAlign='right'; x.textBaseline='alphabetic';
+  x.fillStyle='#1c1c1e'; x.font='700 54px '+FAM; x.fillText('مبيعات الشيبمنتات', W-56, 108);
+  x.fillStyle='#6e6e73'; x.font='400 28px '+FAM; x.fillText('تقرير المبيعات — من تصدير SAP', W-56, 156);
+  x.fillText('من '+arDate(from)+' إلى '+arDate(to), W-56, 200);
+  if(state.channel!=='all'){ x.fillStyle='#007aff'; x.font='600 28px '+FAM; x.fillText('القناة: '+CH[state.channel], W-56, 244); }
+  // three cards
+  var cy=286, chh=210, gap=24, cw=Math.floor((W-112-gap*2)/3);
+  var items=[['الشيبمنتات',fmt(a.total.trucks),'مستند تسليم'],['إجمالي الكمية',fmt(a.total.qty),'علبة'],['إجمالي القيمة',fmt(a.total.val),'دينار عراقي']];
+  for(var i=0;i<items.length;i++){
+    var bx=W-56-cw-i*(cw+gap);
+    roundRect(x,bx,cy,cw,chh,28); x.fillStyle='#ffffff'; x.fill();
+    x.textAlign='center';
+    x.fillStyle='#6e6e73'; x.font='600 25px '+FAM; x.fillText(items[i][0], bx+cw/2, cy+52);
+    x.fillStyle='#1c1c1e'; fitFont(x,items[i][1],cw-36,'800',46,FAM); x.fillText(items[i][1], bx+cw/2, cy+132);
+    x.fillStyle='#6e6e73'; x.font='500 21px '+FAM; x.fillText(items[i][2], bx+cw/2, cy+176);
+    x.textAlign='right';
+  }
+  // table
+  var ty=cy+chh+56, tw=W-112, colV=300, colQ=210, colT=150;
+  roundRect(x,56,ty,tw,60+rowsN*58,26); x.fillStyle='#ffffff'; x.fill();
+  var xR=56+tw-24;
+  x.fillStyle='#6e6e73'; x.font='700 22px '+FAM;
+  x.fillText('الشهر', xR, ty+40);
+  x.textAlign='left';
+  x.fillText('شيبمنت', 56+colV+colQ+colT-16, ty+40);
+  x.fillText('الكمية', 56+colV+colQ-16, ty+40);
+  x.fillText('القيمة (د.ع)', 56+colV-16, ty+40);
+  x.textAlign='right';
+  for(var j=0;j<rowsN;j++){
+    var mm=a.months[j], ry=ty+60+j*58;
+    if(j%2===1){ x.fillStyle='#f7f7fa'; x.fillRect(58,ry,tw-4,58); }
+    x.fillStyle='#1c1c1e'; x.font='700 26px '+FAM;
+    x.fillText(MONTHS_AR[mm.mi]+' '+mm.y, xR, ry+38);
+    x.font='600 24px '+FAM;
+    x.textAlign='left';
+    x.fillText(fmt(mm.trucks), 56+colV+colQ+colT-16, ry+38);
+    x.fillText(fmt(mm.qty), 56+colV+colQ-16, ry+38);
+    x.font='700 24px '+FAM;
+    x.fillText(fmt(mm.val), 56+colV-16, ry+38);
+    x.textAlign='right';
+  }
+  x.fillStyle='#8e8e93'; x.font='500 22px '+FAM; x.textAlign='center';
+  x.fillText('تم إنشاء الصورة من صفحة مبيعات الشيبمنتات — '+arDate(to), W/2, H-34);
+  return c;
+}
+function downloadBlob(blob,name){
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a'); a.href=url; a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); },1500);
+}
+function shareImage(){
+  if(!DATA){ toast('اختار ملف الأول'); return; }
+  try{
+    var c=buildShareImage();
+    var fname='مبيعات-الشيبمنتات-'+(DATA.meta&&DATA.meta.to?DATA.meta.to:'')+'.png';
+    c.toBlob(function(blob){
+      if(!blob){ toast('تعذر تكوين الصورة'); return; }
+      var file=null;
+      try{ file=new File([blob],fname,{type:'image/png'}); }catch(e){}
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+        navigator.share({files:[file],title:'مبيعات الشيبمنتات'}).catch(function(err){
+          if(err&&err.name==='AbortError') return;
+          downloadBlob(blob,fname); toast('نزّلت الصورة — ارفقها في واتساب');
+        });
+      }else{
+        downloadBlob(blob,fname);
+        toast('نزّلت الصورة — ارفقها في واتساب');
+      }
+    },'image/png');
+  }catch(err){ console.error(err); toast('تعذر تكوين الصورة'); }
+}
+
 function bindUI(){
   el('fileInput').addEventListener('change',function(){ if(this.files&&this.files[0]) handleFile(this.files[0]); this.value=''; });
   el('pickBtn').addEventListener('click',function(){ el('fileInput').click(); });
   el('pickBtn2').addEventListener('click',function(){ el('fileInput').click(); });
+  el('shareBtn').addEventListener('click',shareImage);
   el('channel').addEventListener('change',function(){ state.channel=this.value; render(); });
   el('refreshBtn').addEventListener('click',async function(){
     var b=this; b.classList.add('spin'); setTimeout(function(){b.classList.remove('spin');},700);
