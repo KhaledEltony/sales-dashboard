@@ -32,7 +32,7 @@ function catName(i){ return catList()[i]||''; }
 function monthName(i){ return MONTHS[state.lang][i]; }
 function fmt(n){ if(n==null||isNaN(n)) return '—'; return Math.round(n).toLocaleString('en-US'); }
 function pct(x){ return (x>=0?'+':'−')+Math.abs(x).toFixed(1)+'%'; }
-function pct0(x){ return (x>=0?'+':'−')+Math.abs(x).toFixed(0)+'%'; }
+function pct(x){ return (x>=0?'+':'−')+Math.abs(x).toFixed(0)+'%'; }
 function dstr(iso){ var p=iso.split('-'); return (state.lang==='ar')?((+p[2])+' '+monthName((+p[1])-1)+' '+p[0]):(monthName((+p[1])-1)+' '+(+p[2])+', '+p[0]); }
 function applyCompact(){
   document.body.classList.toggle('compact', !!state.compact);
@@ -374,7 +374,7 @@ function cmpData(){
 }
 function gcell(g){ return '<div class="n num '+(g==null?'':(g>=0?'up':'down'))+'">'+(g==null?'\u2014':pct(g))+'</div>'; }
 function cmpCard(k,v){ return '<div class="bigcard"><span class="k">'+esc(k)+'</span><span class="v num">'+esc(v)+'</span></div>'; }
-function cmpGcell(g){ var t=(g==null?'\u2014':pct0(g)), c=(g==null?'':(g>=0?'up':'down'));
+function cmpGcell(g){ var t=(g==null?'\u2014':pct(g)), c=(g==null?'':(g>=0?'up':'down'));
   return '<div class="n num gcell '+c+'"><span dir="ltr">'+t+'</span></div>'; }
 function cmpHead4(a,b){ return '<div class="phead"><div class="mcell">'+esc(T('catCol'))+'</div><div class="n">'+esc(a)+'</div><div class="n">'+esc(b)+'</div><div class="n">'+esc(T('growthPct'))+'</div></div>'; }
 function cmpSum(c){
@@ -383,12 +383,12 @@ function cmpSum(c){
     '<div class="cards3">'+
       cmpCard(T('valIQD')+' '+c.y1, fmt(Math.round(c.t1.v)))+
       cmpCard(T('valIQD')+' '+c.y2, fmt(Math.round(c.t2.v)))+
-      cmpCard(T('growthPct'), (gv==null?'\u2014':pct0(gv)))+
+      cmpCard(T('growthPct'), (gv==null?'\u2014':pct(gv)))+
     '</div>'+
     '<div class="cards3">'+
       cmpCard(T('qtyLbl')+' '+c.y1, fmt(c.t1.q))+
       cmpCard(T('qtyLbl')+' '+c.y2, fmt(c.t2.q))+
-      cmpCard(T('growthPct'), (gq==null?'\u2014':pct0(gq)))+
+      cmpCard(T('growthPct'), (gq==null?'\u2014':pct(gq)))+
     '</div></div>';
 }
 function cmpRows(c,kind){
@@ -468,7 +468,7 @@ function render(){
     var v=pg?growthPct(cur,base):null, lbl=growthLabel(pg);
     if(!lbl) return '';
     var cls=(v==null)?'na':(v>=0?'up':'down');
-    var head=(v==null)?'\u2014':((v>=0?'\u25b2':'\u25bc')+' '+pct0(v));
+    var head=(v==null)?'\u2014':((v>=0?'\u25b2':'\u25bc')+' '+pct(v));
     return '<span class="gv '+cls+'">'+head+' <i>'+lbl+'</i></span>';
   }
   el('cards').innerHTML=
@@ -480,7 +480,7 @@ function render(){
     '<div class="phead"><div class="mcell">'+T('month')+'</div><div class="n">'+T('hS')+'</div><div class="n">'+T('hQ')+'</div><div class="n">'+T('hV')+'</div><div class="n">'+T('growth')+'</div></div>';
   for(var mi=0;mi<a.months.length;mi++){
     var m=a.months[mi], open=!!state.open[m.key];
-    var gt=(m.growth==null)?'—':pct0(m.growth), gc=(m.growth==null)?'':(m.growth>=0?'up':'down');
+    var gt=(m.growth==null)?'—':pct(m.growth), gc=(m.growth==null)?'':(m.growth>=0?'up':'down');
     html+='<div class="mblock'+(open?' open':'')+'" data-k="'+m.key+'">'+
       '<button class="prow mrow" data-k="'+m.key+'">'+
         '<div class="mcell"><span class="cv">'+(open?'▾':'▸')+'</span>'+monthName(m.mi)+' '+m.y+'</div>'+
@@ -568,7 +568,7 @@ function daysHTML(m){
       continue;
     }
     var g=(VIEW&&VIEW.dayGrowth)?VIEW.dayGrowth[iso]:null;
-    var gt=(g==null)?'—':pct0(g), gc=(g==null)?'':(g>=0?'up':'down');
+    var gt=(g==null)?'—':pct(g), gc=(g==null)?'':(g>=0?'up':'down');
     var shp=(d.ships!=null)?d.ships:Object.keys(d.docs).length;
     var dt=new Date(Date.UTC(m.y,m.mi,+dk));
     var dlabel=wdShort(state.lang,dt.getUTCDay())+' '+dk+'/'+String(m.mi+1).padStart(2,'0')+'/'+m.y;
@@ -735,7 +735,7 @@ function buildShareImage(){
     var gb=(i2===0)?pgb.trucks:(i2===1)?pgb.qty:pgb.val;
     if(pgImg){
       x.fillStyle=(gb==null)?'#8E8E93':(gb>=0?'#1A9E4B':'#D70015');
-      var gl=(gb==null?'\u2014':((gb>=0?'\u25b2 ':'\u25bc ')+'\u202A'+pct0(gb)+'\u202C'))+' '+growthLabel(pgImg);
+      var gl=(gb==null?'\u2014':((gb>=0?'\u25b2 ':'\u25bc ')+'\u202A'+pct(gb)+'\u202C'))+' '+growthLabel(pgImg);
       fitFont(x,gl,cw-24,'700',19,FAM); x.fillText(gl, tx, headH+132);
     }
   }
@@ -772,8 +772,8 @@ function buildShareImage(){
     }
     x.fillStyle=isMonth?'#FFFFFF':'#0B1220';
     var gt,gc2;
-    if(r.t==='m'||r.t==='t'){ gt=(r.m.growth==null)?'\u2014':pct0(r.m.growth); gc2=r.m.growth; }
-    else { var dg=a.dayGrowth[r.m.key+'-'+r.dk]; gt=(dg==null)?'\u2014':pct0(dg); gc2=dg; }
+    if(r.t==='m'||r.t==='t'){ gt=(r.m.growth==null)?'\u2014':pct(r.m.growth); gc2=r.m.growth; }
+    else { var dg=a.dayGrowth[r.m.key+'-'+r.dk]; gt=(dg==null)?'\u2014':pct(dg); gc2=dg; }
     x.font=(r.t==='m'?'700 24px ':'600 22px ')+FAM;
     var monthMax=Math.abs(xS-xM)-24;
     var label=(r.t==='d')?(WDS[state.lang][new Date(Date.UTC(r.m.y,r.m.mi,+r.dk)).getUTCDay()]+' '+r.dk+'/'+String(r.m.mi+1).padStart(2,'0')+'/'+r.m.y)
