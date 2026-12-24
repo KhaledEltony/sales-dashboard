@@ -217,7 +217,7 @@ function render(){
     html+='<div class="m'+(open?' open':'')+'" data-k="'+m.key+'">'+
       '<button class="mhead" data-k="'+m.key+'">'+
         '<div class="mtop"><div class="mname">'+MONTHS_AR[m.mi]+'<span>'+m.y+'</span></div>'+
-        '<span class="growth '+gCls+'">'+gTxt+'</span><span class="plus">+</span></div>'+
+        '<span class="growth '+gCls+'">'+(m.growth==null?'النمو —':gTxt)+'</span><span class="plus">+</span></div>'+
         '<div class="mval num">'+fmt(m.val)+'<small>د.ع</small></div>'+
         '<div class="mmeta"><span>الكمية <b class="num">'+fmt(m.qty)+'</b> علبة</span>'+
           '<span>الشيبمنتات <b class="num">'+fmt(m.trucks)+'</b></span>'+
