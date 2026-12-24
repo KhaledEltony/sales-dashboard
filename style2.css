@@ -81,10 +81,11 @@ select{
 .hero .period{color:rgba(255,255,255,.88);margin:0 2px 10px}
 .hero .gchip{background:rgba(255,255,255,.22);color:#fff}
 .hero .gchip.up,.hero .gchip.down{color:#fff}
-.hero .cards3{gap:8px;margin-bottom:10px}
+.hero .cards3{gap:8px;margin-bottom:6px}
 .hero .bigcard{background:rgba(255,255,255,.15);box-shadow:none;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:center}
 .hero .bigcard .v{color:#fff;margin:0;font-size:clamp(24px,7vw,30px)}
-.legendline{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.95)}
+.legendline{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.95)}
+.hero .bigcard .k{display:block;font-size:clamp(8px,2.3vw,10.5px);line-height:1.15;font-weight:700;color:rgba(255,255,255,.82);margin:0 0 3px;max-width:100%;overflow-wrap:anywhere}
 .legendline .lg{white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;scrollbar-width:none}
 .legendline .lg::-webkit-scrollbar{display:none}
 .sharemini{flex:0 0 auto;background:#fff;color:#0A5BFF;border:0;border-radius:999px;padding:9px 18px;font:inherit;font-size:12.5px;font-weight:800;box-shadow:0 4px 12px rgba(6,40,120,.22);cursor:pointer}
