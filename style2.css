@@ -66,8 +66,7 @@ select{
 .filebar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--label2);margin:0 2px 10px;flex-wrap:wrap}
 .filebar b{color:var(--label);font-weight:600}
 .linkbtn{border:0;background:transparent;color:var(--blue);font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:0 2px}
-.cards3{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
-@media(min-width:700px){.cards3{grid-template-columns:repeat(3,1fr)}}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
 .bigcard{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px}
 .bigcard .k{display:block;font-size:13px;color:var(--label2);font-weight:700}
 .bigcard .v{display:block;font-size:clamp(28px,8.5vw,34px);font-weight:800;letter-spacing:-1px;line-height:1.15;margin:6px 0 2px}
