@@ -272,3 +272,8 @@ body.compact .wrap{padding-top:6px}
   .pivot .n{font-size:9.4px !important}
   body.compact .pivot .n{font-size:9px !important}
 }
+/* v22: phone header labels fit */
+@media(max-width:560px){
+  .pivot .phead,.pivot .prow{grid-template-columns:102px 32px 58px 92px 34px !important}
+  .pivot .phead .n{font-size:8px !important}
+}
