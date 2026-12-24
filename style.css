@@ -92,14 +92,14 @@ select{
 .card .mini .s{color:var(--label2)}
 h2.sec{font-size:13px;font-weight:800;color:var(--label2);margin:18px 4px 8px}
 .pivot{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
-.phead,.prow{display:grid;grid-template-columns:1.32fr .48fr .9fr 1.2fr;gap:4px;align-items:center;padding:12px 14px}
+.phead,.prow{display:grid;grid-template-columns:1.02fr .4fr .78fr 1fr .56fr;gap:4px;align-items:center;padding:12px 14px}
 .phead{font-size:11px;color:var(--label2);font-weight:800;border-bottom:1px solid var(--sep);background:var(--fill2)}
 .phead .n,.prow .n{text-align:left}
-.prow{border-bottom:1px solid var(--sep);font-size:12.5px}
+.prow{border-bottom:1px solid var(--sep);font-size:11.5px}
 .prow:last-child{border-bottom:0}
 .mrow{width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:right;cursor:pointer;padding:14px}
 .mrow:active{background:var(--fill2)}
-.mcell{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcell{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mcell .yr{font-size:11px;color:var(--label2);font-weight:600}
 .mcell .cv{color:var(--blue);font-size:11px;margin-inline-end:4px}
 .mcell .g{font-style:normal;font-size:10.5px;color:var(--label2);font-weight:700;margin-inline-start:3px}
@@ -146,3 +146,9 @@ h2.sec{font-size:13px;font-weight:800;color:var(--label2);margin:18px 4px 8px}
 .loading .sp{width:18px;height:18px;border:2px solid var(--fill);border-top-color:var(--blue);border-radius:50%;animation:sp 1s linear infinite}
 .spin{animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+
+.gcell{font-size:11px;font-weight:700;color:var(--label2);white-space:nowrap}
+.gcell.up{color:var(--green)}
+.gcell.down{color:var(--red)}
+.drowp .mcell{font-size:12px}
+.drowp .mcell b{font-weight:700}

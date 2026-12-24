@@ -9,6 +9,7 @@ var DATA=null, VIEW=null, state={channel:'all',open:{}};
 /* ---------- helpers ---------- */
 function fmt(n){ if(n==null||isNaN(n)) return '—'; return Math.round(n).toLocaleString('en-US'); }
 function pct(x){ return (x>=0?'+':'−')+Math.abs(x).toFixed(1)+'%'; }
+function pct0(x){ return (x>=0?'+':'−')+Math.abs(x).toFixed(0)+'%'; }
 function arDate(iso){ var p=iso.split('-'); return (+p[2])+' '+MONTHS_AR[(+p[1])-1]+' '+p[0]; }
 function arDateTime(d){ var h=d.getHours(), m=d.getMinutes(), ap=h<12?'ص':'م', hh=h%12; if(hh===0)hh=12;
   return d.getDate()+' '+MONTHS_AR[d.getMonth()]+' '+d.getFullYear()+'، '+hh+':'+String(m).padStart(2,'0')+' '+ap; }
@@ -135,8 +136,7 @@ function parseCSV(text){
 /* ---------- aggregation ---------- */
 function agg(ch){
   var use=ch==='all'?null:CHCODE[ch];
-  var months={}, tot={val:0,qty:0,docs:{},n:0}, docsTot={};
-  var byYM={};
+  var months={}, tot={val:0,qty:0,docs:{},n:0}, byYM={}, dayVal={};
   for(var i=0;i<DATA.rows.length;i++){
     var r=DATA.rows[i];
     if(use!==null&&r[2]!==use) continue;
@@ -147,19 +147,31 @@ function agg(ch){
     d.val+=r[4]; d.qty+=r[3]; d.docs[r[1]]=1;
     tot.val+=r[4]; tot.qty+=r[3]; tot.docs[r[1]]=1; tot.n++;
     byYM[ym]=(byYM[ym]||0)+r[4];
+    dayVal[ds]=(dayVal[ds]||0)+r[4];
+  }
+  // growth vs previous day across the whole (filtered) series
+  var dayKeys=Object.keys(dayVal).sort(), dayGrowth={};
+  for(var k2=0;k2<dayKeys.length;k2++){
+    if(k2===0){ dayGrowth[dayKeys[k2]]=null; continue; }
+    var pv=dayVal[dayKeys[k2-1]];
+    dayGrowth[dayKeys[k2]]= pv>0 ? ((dayVal[dayKeys[k2]]-pv)/pv*100) : null;
   }
   var list=[];
   for(var k in months){ if(!months.hasOwnProperty(k)) continue;
     var mo=months[k], y=+k.slice(0,4), mi=+k.slice(5,7)-1;
-    var prevKey=(y-1)+'-'+k.slice(5,7);
-    var prev=byYM[prevKey];
-    var g=(prev&&prev>0)?((mo.val-prev)/prev*100):null;
     list.push({key:k,y:y,mi:mi,val:mo.val,qty:mo.qty,trucks:Object.keys(mo.docs).length,
-      days:mo.days,growth:g});
+      days:mo.days,growth:null});
+  }
+  list.sort(function(a,b){ return a.key<b.key?-1:1; });
+  // month growth vs previous month
+  for(var i2=0;i2<list.length;i2++){
+    if(i2===0) continue;
+    var prev=list[i2-1].val;
+    list[i2].growth = prev>0 ? ((list[i2].val-prev)/prev*100) : null;
   }
   list.sort(function(a,b){ return a.key<b.key?1:-1; });
   return {total:{val:tot.val,qty:tot.qty,trucks:Object.keys(tot.docs).length,lines:tot.n},
-          months:list,byYM:byYM};
+          months:list,byYM:byYM,dayGrowth:dayGrowth,dayVal:dayVal};
 }
 
 /* ---------- render ---------- */
@@ -167,7 +179,7 @@ function render(){
   var box=el('content');
   if(!DATA){ box.innerHTML=''; el('emptyState').style.display='block'; el('filebar').style.display='none'; return; }
   el('emptyState').style.display='none';
-  var a=agg(state.channel);
+  var a=agg(state.channel); VIEW=a;
   var meta=DATA.meta||{};
   // file bar
   var fb=el('filebar'); fb.style.display='flex';
@@ -211,7 +223,7 @@ function render(){
     '</div></div>';
 
   html+='<h2 class="sec">الشهور</h2><div class="pivot">'+
-    '<div class="phead"><div class="mcell">الشهر</div><div class="n">شيبمنت</div><div class="n">الكمية</div><div class="n">القيمة (د.ع)</div></div>';
+    '<div class="phead"><div class="mcell">الشهر</div><div class="n">شيبمنت</div><div class="n">الكمية</div><div class="n">القيمة (د.ع)</div><div class="n">النمو</div></div>';
   for(var mi=0;mi<a.months.length;mi++){
     var m=a.months[mi];
     var open=!!state.open[m.key];
@@ -219,16 +231,17 @@ function render(){
     var gCls=(m.growth==null)?'':' '+(m.growth>=0?'up':'down');
     html+='<div class="mblock'+(open?' open':'')+'" data-k="'+m.key+'">'+
       '<button class="prow mrow" data-k="'+m.key+'">'+
-        '<div class="mcell"><span class="cv">'+(open?'▾':'▸')+'</span>'+MONTHS_AR[m.mi]+' <span class="yr">'+m.y+'</span>'+(m.growth==null?'':'<em class="g'+gCls+'">'+gTxt+'</em>')+'</div>'+
+        '<div class="mcell"><span class="cv">'+(open?'▾':'▸')+'</span>'+MONTHS_AR[m.mi]+' <span class="yr">'+m.y+'</span></div>'+
         '<div class="n num">'+fmt(m.trucks)+'</div>'+
         '<div class="n num">'+fmt(m.qty)+'</div>'+
         '<div class="n num val">'+fmt(m.val)+'</div>'+
+        '<div class="n num gcell '+gCls+'">'+gTxt+'</div>'+
       '</button>'+
       '<div class="days">'+daysHTML(m)+'</div>'+
     '</div>';
   }
   html+='</div>';
-  html+='<p class="note">النمو السنوي يظهر «—» لحد ما تتوفر بيانات نفس الشهور من السنة السابقة؛ أول ما تتحمّل سنة 2025 يتحسب تلقائياً. الشيبمنتات = عدد مستندات التسليم المميزة. الكميات بالعلبة كما هي في SAP بدون تحويل.</p>';
+  html+='<p class="note">النمو في صف الشهر مقارنة بالشهر السابق، وفي صف اليوم مقارنة باليوم السابق، وفي ملخص الفترة مقارنة بنفس الشهور من السنة السابقة (بيظهر «—» لحد ما تتوفر بيانات 2025). الشيبمنتات = عدد مستندات التسليم المميزة. الكميات بالعلبة كما هي في SAP بدون تحويل.</p>';
   box.innerHTML=html;
 
   // bind month toggle
@@ -250,11 +263,15 @@ function daysHTML(m){
   var h='';
   for(var i=0;i<keys.length;i++){
     var dk=keys[i], d=m.days[dk];
-    var dt=new Date(Date.UTC(m.y,m.mi,+dk));
-    h+='<div class="prow drowp"><div class="mcell"><b class="num">'+dk+'</b> <span class="wd">'+WD[dt.getUTCDay()]+'</span></div>'+
+    var iso=m.key+'-'+dk;
+    var g=(VIEW&&VIEW.dayGrowth)?VIEW.dayGrowth[iso]:null;
+    var gt=(g==null)?'—':pct0(g), gc=(g==null)?'':(g>=0?'up':'down');
+    var label=dk+'/'+String(m.mi+1).padStart(2,'0')+'/'+String(m.y).slice(2);
+    h+='<div class="prow drowp"><div class="mcell"><b class="num">'+label+'</b></div>'+
       '<div class="n num">'+Object.keys(d.docs).length+'</div>'+
       '<div class="n num">'+fmt(d.qty)+'</div>'+
-      '<div class="n num val">'+fmt(d.val)+'</div></div>';
+      '<div class="n num val">'+fmt(d.val)+'</div>'+
+      '<div class="n num gcell '+gc+'">'+gt+'</div></div>';
   }
   return h;
 }
@@ -333,7 +350,7 @@ function fitFont(x,text,maxW,weight,size,family){
   return s;
 }
 function buildShareImage(){
-  var a=agg(state.channel);
+  var a=agg(state.channel); VIEW=a;
   var meta=DATA.meta||{};
   var ds=DATA.dates.slice().sort();
   var from=meta.from||ds[0], to=meta.to||ds[ds.length-1];
@@ -360,24 +377,28 @@ function buildShareImage(){
     x.textAlign='right';
   }
   // table
-  var ty=cy+chh+56, tw=W-112, colV=300, colQ=210, colT=150;
+  var ty=cy+chh+56, tw=W-112, colG=112, colV=272, colQ=192, colT=132;
   roundRect(x,56,ty,tw,60+rowsN*58,26); x.fillStyle='#ffffff'; x.fill();
-  var xR=56+tw-24, xVal=56+colV-18, xQty=56+colV+colQ-18, xShip=56+colV+colQ+colT-18;
-  x.fillStyle='#6e6e73'; x.font='700 22px '+FAM; x.textAlign='right';
+  var xR=56+tw-24, xG=56+colG-16, xVal=56+colG+colV-16, xQty=56+colG+colV+colQ-16, xShip=56+colG+colV+colQ+colT-16;
+  x.fillStyle='#6e6e73'; x.font='700 21px '+FAM; x.textAlign='right';
   x.fillText('الشهر', xR, ty+40);
   x.fillText('شيبمنت', xShip, ty+40);
   x.fillText('الكمية', xQty, ty+40);
   x.fillText('القيمة (د.ع)', xVal, ty+40);
+  x.fillText('النمو', xG, ty+40);
   for(var j=0;j<rowsN;j++){
     var mm=a.months[j], ry=ty+60+j*58;
     if(j%2===1){ x.fillStyle='#f7f7fa'; x.fillRect(58,ry,tw-4,58); }
     x.fillStyle='#1c1c1e'; x.font='700 26px '+FAM;
     x.fillText(MONTHS_AR[mm.mi]+' '+mm.y, xR, ry+38);
-    x.font='600 24px '+FAM; x.textAlign='right';
+    x.font='600 22px '+FAM; x.textAlign='right';
     x.fillText(fmt(mm.trucks), xShip, ry+38);
     x.fillText(fmt(mm.qty), xQty, ry+38);
-    x.font='700 24px '+FAM;
+    x.font='700 22px '+FAM;
     x.fillText(fmt(mm.val), xVal, ry+38);
+    if(mm.growth==null){ x.fillStyle='#8e8e93'; x.font='600 20px '+FAM; x.fillText('—', xG, ry+38); }
+    else { x.fillStyle = mm.growth>=0 ? '#1a9e4b' : '#d70015'; x.font='700 20px '+FAM; x.fillText(pct0(mm.growth), xG, ry+38); }
+    x.fillStyle='#1c1c1e';
   }
   x.fillStyle='#8e8e93'; x.font='500 22px '+FAM; x.textAlign='center';
   x.fillText('تم إنشاء الصورة من صفحة مبيعات الشيبمنتات — '+arDate(to), W/2, H-34);
