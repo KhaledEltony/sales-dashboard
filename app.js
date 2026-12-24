@@ -304,7 +304,7 @@ function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&am
 async function loadStored(){
   try{
     var rec=await dbGet('data');
-    if(rec&&rec.rows&&rec.rows.length){ DATA=rec; return true; }
+    if(rec&&rec.rows&&rec.rows.length&&rec.rows[0]&&rec.rows[0].length>=6){ DATA=rec; return true; }
   }catch(e){}
   return false;
 }
