@@ -31,7 +31,7 @@ function catList(){
 function catName(i){ return catList()[i]||''; }
 function monthName(i){ return MONTHS[state.lang][i]; }
 function fmt(n){ if(n==null||isNaN(n)) return '—'; return Math.round(n).toLocaleString('en-US'); }
-function pct(x){ return (x>=0?'+':'−')+Math.abs(x).toFixed(1)+'%'; }
+function pct(x){ return (x>=0?'+':'−')+Math.abs(x).toFixed(0)+'%'; }
 function pct(x){ return (x>=0?'+':'−')+Math.abs(x).toFixed(0)+'%'; }
 function dstr(iso){ var p=iso.split('-'); return (state.lang==='ar')?((+p[2])+' '+monthName((+p[1])-1)+' '+p[0]):(monthName((+p[1])-1)+' '+(+p[2])+', '+p[0]); }
 function applyCompact(){
