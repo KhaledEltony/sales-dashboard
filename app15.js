@@ -364,10 +364,6 @@ function daysHTML(m){
       '<div class="n num val ed" contenteditable="true" spellcheck="false" data-iso="'+iso+'" data-f="v" data-raw="'+d.val+'">'+fmt(d.val)+'</div>'+
       '<div class="n num gcell '+gc+'">'+gt+'</div></div>';
   }
-  var mgt=(m.growth==null)?'—':pct0(m.growth), mgc=(m.growth==null)?'':(m.growth>=0?'up':'down');
-  h+='<div class="prow totalrow"><div class="mcell">'+T('total')+'</div>'+
-    '<div class="n num">'+fmt(m.trucks)+'</div><div class="n num">'+fmt(m.qty)+'</div>'+
-    '<div class="n num val">'+fmt(m.val)+'</div><div class="n num gcell '+mgc+'">'+mgt+'</div></div>';
   return h;
 }
 function catLabel(){
