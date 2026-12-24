@@ -263,3 +263,12 @@ body.compact .wrap{padding-top:6px}
 .modalbox .mbtn{flex:1;border:0;border-radius:999px;padding:11px 0;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
 .modalbox .mbtn.ghost{background:var(--fill);color:var(--label2)}
 .modalbox .mbtn.go{background:linear-gradient(135deg,var(--cta1),var(--cta2));color:#fff}
+/* v21: fixed column widths so the month name never clips on a phone */
+@media(max-width:560px){
+  .pivot .phead,.pivot .prow{grid-template-columns:106px 26px 62px 92px 34px !important;gap:4px !important}
+  .pivot .mcell{font-size:10px !important}
+  .pivot .drowp .mcell,.pivot .drowp .mcell b{font-size:8.8px !important}
+  body.compact .pivot .drowp .mcell,body.compact .pivot .drowp .mcell b{font-size:8.6px !important}
+  .pivot .n{font-size:9.4px !important}
+  body.compact .pivot .n{font-size:9px !important}
+}
