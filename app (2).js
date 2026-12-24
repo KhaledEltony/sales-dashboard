@@ -11,12 +11,12 @@ var CH_AR={all:'الكل',obour:'العبور',direct:'بيع مباشر',retail
 var L={
  en:{title:'Shipments',channel:'Sales channel',items:'Items',year:'Year',allYears:'All years',yearsN:function(n){return n+' years';},allItems:'All items',itemsN:function(n){return n+' items';},
    download:'Download',share:'Share image',choose:'Choose file',from:'From',to:'to',growth:'Growth',
-   shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',colS:'الشيبمنتات',colQ:'الكمية',colV:'القيمة',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'مشاركة',upload:'رفع ملف',colS:'Shipments',colQ:'Qty',colV:'Value',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'Share',upload:'Upload',month:'Month',day:'Date',unitQty:'boxes',
+   shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',colS:'Shipments',colQ:'Qty',colV:'Value',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'Share',upload:'Upload',month:'Month',day:'Date',unitQty:'boxes',
    unitVal:'IQD',unitDoc:'delivery documents',total:'Total',none:'—',nodata:'No data',clear:'Clear data',all:'All',clearBtn:'Clear',
    cats:'categories',dlDone:'File downloaded',refreshed:'Refreshed',parsed:'Rows',needFile:'Choose a file first',badFile:'Cannot read this file',sharing:'Image downloaded'},
  ar:{title:'الشيبمنتات',channel:'قناة البيع',items:'الأصناف',year:'السنة',allYears:'كل السنوات',yearsN:function(n){return n+' سنوات';},allItems:'كل الأصناف',itemsN:function(n){return n+' أصناف';},
    download:'تحميل ملف',share:'مشاركة الصورة',choose:'اختيار ملف',from:'من',to:'إلى',growth:'النمو',
-   shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',month:'الشهر',day:'التاريخ',unitQty:'علبة',
+   shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',colS:'الشيبمنتات',colQ:'الكمية',colV:'القيمة',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'مشاركة',upload:'رفع ملف',month:'الشهر',day:'التاريخ',unitQty:'علبة',
    unitVal:'د.ع',unitDoc:'مستند تسليم',total:'الإجمالي',none:'—',nodata:'لا توجد بيانات',clear:'مسح البيانات',all:'الكل',clearBtn:'مسح',
    cats:'أصناف',dlDone:'تم تنزيل الملف',refreshed:'تم التحديث',parsed:'سطر',needFile:'اختر ملفاً أولاً',badFile:'تعذر قراءة الملف',sharing:'تم تنزيل الصورة'}
 };
@@ -389,6 +389,7 @@ function buildShareImage(){
   var from=meta.from||ds[0], to=meta.to||ds[ds.length-1];
   var FAM='-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,Arial';
   var rtl=(state.lang==='ar');
+  var WDS={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ar:['أحد','اثن','ثلا','أرب','خمي','جمع','سبت']};
   // headline: what is actually filtered / selected
   var selParts=[];
   var openKeys=Object.keys(state.open||{}).filter(function(k){ return state.open[k]; });
@@ -408,10 +409,9 @@ function buildShareImage(){
     if(state.open[m.key]){
       var ks=Object.keys(m.days).sort();
       for(var j=0;j<ks.length;j++){ if(rows.length>=MAXROWS) break; rows.push({t:'d',m:m,dk:ks[j],d:m.days[ks[j]]}); }
-      rows.push({t:'t',m:m});
     }
   }
-  var headH=196, figH=150, tabTop=headH+figH+16;
+  var headH=214, figH=150, tabTop=headH+figH+16;
   var W=1080, H=tabTop+56+rows.length*56+56;
   var c=document.createElement('canvas'); c.width=W; c.height=H;
   var x=c.getContext('2d');
@@ -421,10 +421,10 @@ function buildShareImage(){
   // header band
   var g=x.createLinearGradient(0,0,W,headH); g.addColorStop(0,'#4C8DFF'); g.addColorStop(1,'#0A5BFF');
   x.fillStyle=g; x.fillRect(0,0,W,headH);
-  x.fillStyle='#FFFFFF'; fitFont(x,headline,W-112,'800',46,FAM); x.fillText(headline, L0, 84);
+  x.fillStyle='#FFFFFF'; fitFont(x,headline,W-112,'800',44,FAM); x.fillText(headline, L0, 96);
   x.fillStyle='rgba(255,255,255,.92)'; x.font='500 26px '+FAM;
-  x.fillText(T('from')+' '+dstr(from)+' '+T('to')+' '+dstr(to), L0, 132);
-  if(selParts.length && filters.length){ x.fillStyle='rgba(255,255,255,.86)'; x.font='600 22px '+FAM; x.fillText(filters.join('   \u00b7   '), L0, 170); }
+  x.fillText(T('from')+' '+dstr(from)+' '+T('to')+' '+dstr(to), L0, 154);
+  if(selParts.length && filters.length){ x.fillStyle='rgba(255,255,255,.86)'; x.font='600 21px '+FAM; x.fillText(filters.join('   \u00b7   '), L0, 192); }
   // figures: plain text, no boxes
   var cw=Math.floor((W-112)/3);
   var items=[[T('shipments'),fmt(a.total.trucks)],[T('qty'),fmt(a.total.qty)],[T('value'),fmt(a.total.val)]];
@@ -447,14 +447,19 @@ function buildShareImage(){
   x.strokeStyle='#DDE3EE'; x.lineWidth=2; x.beginPath(); x.moveTo(56,ty+44); x.lineTo(56+tw,ty+44); x.stroke();
   for(var j2=0;j2<rows.length;j2++){
     var r=rows[j2], ry=ty+56+j2*56;
-    if(r.t==='d' && new Date(Date.UTC(r.m.y,r.m.mi,+r.dk)).getUTCDay()===5){ x.fillStyle='#EAF2FF'; x.fillRect(56,ry,tw,56); }
+    var isMonth=(r.t==='m');
+    if(isMonth){
+      var mg=x.createLinearGradient(56,ry,56+tw,ry+56); mg.addColorStop(0,'#4C8DFF'); mg.addColorStop(1,'#0A5BFF');
+      x.fillStyle=mg; x.fillRect(56,ry,tw,56);
+    }
+    else if(r.t==='d' && new Date(Date.UTC(r.m.y,r.m.mi,+r.dk)).getUTCDay()===5){ x.fillStyle='#EAF2FF'; x.fillRect(56,ry,tw,56); }
     else if(j2%2===1){ x.fillStyle='#F7F9FC'; x.fillRect(56,ry,tw,56); }
-    x.fillStyle='#0B1220';
+    x.fillStyle=isMonth?'#FFFFFF':'#0B1220';
     var gt,gc2;
     if(r.t==='m'||r.t==='t'){ gt=(r.m.growth==null)?'\u2014':pct0(r.m.growth); gc2=r.m.growth; }
     else { var dg=a.dayGrowth[r.m.key+'-'+r.dk]; gt=(dg==null)?'\u2014':pct0(dg); gc2=dg; }
     x.font=(r.t==='m'?'700 24px ':'600 22px ')+FAM;
-    var label=(r.t==='d')?(WD[state.lang][new Date(Date.UTC(r.m.y,r.m.mi,+r.dk)).getUTCDay()]+' '+r.dk+'/'+String(r.m.mi+1).padStart(2,'0')+'/'+r.m.y)
+    var label=(r.t==='d')?(WDS[state.lang][new Date(Date.UTC(r.m.y,r.m.mi,+r.dk)).getUTCDay()]+' '+r.dk+'/'+String(r.m.mi+1).padStart(2,'0')+'/'+r.m.y)
              :(r.t==='t'?T('total'):(monthName(r.m.mi)+' '+r.m.y));
     x.fillText(r.t==='d'?('   '+label):label, xM, ry+36);
     x.font='600 22px '+FAM;
@@ -462,8 +467,8 @@ function buildShareImage(){
     var qv=(r.t==='d')?r.d.qty:r.m.qty, vl=(r.t==='d')?r.d.val:r.m.val;
     x.fillText(fmt(tr),xS,ry+36); x.fillText(fmt(qv),xQ,ry+36);
     x.font='700 22px '+FAM; x.fillText(fmt(vl),xV,ry+36);
-    if(gc2==null){ x.fillStyle='#8E8E93'; x.font='600 20px '+FAM; x.fillText('\u2014',xG,ry+36); }
-    else { x.fillStyle=gc2>=0?'#1A9E4B':'#D70015'; x.font='700 20px '+FAM; x.fillText(gt,xG,ry+36); }
+    if(gc2==null){ x.fillStyle=isMonth?'#FFFFFF':'#8E8E93'; x.font='600 20px '+FAM; x.fillText('\u2014',xG,ry+36); }
+    else { x.fillStyle=isMonth?'#FFFFFF':(gc2>=0?'#1A9E4B':'#D70015'); x.font='700 20px '+FAM; x.fillText(gt,xG,ry+36); }
   }
   return c;
 }
