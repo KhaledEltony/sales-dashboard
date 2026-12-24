@@ -219,7 +219,7 @@ function render(){
     var gCls=(m.growth==null)?'':' '+(m.growth>=0?'up':'down');
     html+='<div class="mblock'+(open?' open':'')+'" data-k="'+m.key+'">'+
       '<button class="prow mrow" data-k="'+m.key+'">'+
-        '<div class="mcell"><span class="cv">'+(open?'▾':'▸')+'</span>'+MONTHS_AR[m.mi]+' <span class="yr">'+m.y+'</span><em class="g'+gCls+'">'+gTxt+'</em></div>'+
+        '<div class="mcell"><span class="cv">'+(open?'▾':'▸')+'</span>'+MONTHS_AR[m.mi]+' <span class="yr">'+m.y+'</span>'+(m.growth==null?'':'<em class="g'+gCls+'">'+gTxt+'</em>')+'</div>'+
         '<div class="n num">'+fmt(m.trucks)+'</div>'+
         '<div class="n num">'+fmt(m.qty)+'</div>'+
         '<div class="n num val">'+fmt(m.val)+'</div>'+
@@ -444,5 +444,6 @@ function bindUI(){
     themeGlyph();
   });
 }
+window.buildShareImage=buildShareImage;
 document.addEventListener('DOMContentLoaded',function(){ bindUI(); boot(); });
 })();
