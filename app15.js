@@ -564,7 +564,7 @@ function daysHTML(m){
     if(!d){
       var dt0=new Date(Date.UTC(m.y,m.mi,dd));
       var dl0=wdShort(state.lang,dt0.getUTCDay())+' '+dk+'/'+String(m.mi+1).padStart(2,'0')+'/'+m.y+' \u2014 '+T('off');
-      h+='<div class="prow drowp off"><div class="mcell"><b class="num">'+dl0+'</b></div><div class="offcell">'+esc(T('off'))+'</div></div>';
+      h+='<div class="prow drowp off"><div class="mcell offone">'+esc(dl0)+'</div></div>';
       continue;
     }
     var g=(VIEW&&VIEW.dayGrowth)?VIEW.dayGrowth[iso]:null;
@@ -764,12 +764,9 @@ function buildShareImage(){
     else if(j2%2===1){ x.fillStyle='#F7F9FC'; x.fillRect(56,ry,tw,56); }
     if(r.t==='o'){
       var dl0=WDS[state.lang][new Date(Date.UTC(r.m.y,r.m.mi,+r.dk)).getUTCDay()]+' '+r.dk+'/'+String(r.m.mi+1).padStart(2,'0')+'/'+r.m.y+' \u2014 OFF';
-      x.fillStyle='#FFFFFF'; x.font='600 22px '+FAM; x.textAlign=rtl?'right':'left';
-      x.fillText('   '+dl0, xM, ry+36);
-      var nL=rtl?56:(56+tw-colG-colV-colQ-colT);
-      var nR=rtl?(56+colG+colV+colQ+colT):(56+tw);
-      x.textAlign='center'; x.fillStyle='#F2F4F7'; x.font='800 21px '+FAM;
-      x.fillText('OFF', (nL+nR)/2, ry+36);
+      x.fillStyle='#FFFFFF'; x.font='600 22px '+FAM;
+      x.textAlign='center'; x.fillStyle='#F2F4F7';
+      fitFont(x,dl0,tw-40,'600',22,FAM); x.fillText(dl0, 56+tw/2, ry+36);
       x.textAlign=rtl?'right':'left';
       continue;
     }
