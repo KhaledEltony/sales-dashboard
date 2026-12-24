@@ -22,6 +22,8 @@ var L={
 };
 var DATA=null, VIEW=null, state={channel:'all',open:{},cats:[],years:[],lang:'en',ovr:{}};
 function T(k){ return L[state.lang][k]; }
+var WDSG={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ar:['أحد','اثن','ثلا','أرب','خمي','جمع','سبت']};
+function wdShort(lang,dow){ return WDSG[lang][dow]; }
 function catName(i){ return (state.lang==='ar'?CATS_AR:CATS_EN)[i]||''; }
 function monthName(i){ return MONTHS[state.lang][i]; }
 function fmt(n){ if(n==null||isNaN(n)) return '—'; return Math.round(n).toLocaleString('en-US'); }
@@ -338,7 +340,7 @@ function daysHTML(m){
     var gt=(g==null)?'—':pct0(g), gc=(g==null)?'':(g>=0?'up':'down');
     var shp=(d.ships!=null)?d.ships:Object.keys(d.docs).length;
     var dt=new Date(Date.UTC(m.y,m.mi,+dk));
-    var dlabel=WD[state.lang][dt.getUTCDay()]+' '+dk+'/'+String(m.mi+1).padStart(2,'0')+'/'+m.y;
+    var dlabel=wdShort(state.lang,dt.getUTCDay())+' '+dk+'/'+String(m.mi+1).padStart(2,'0')+'/'+m.y;
     h+='<div class="prow drowp'+(dt.getUTCDay()===5?' fri':'')+'"><div class="mcell"><b class="num">'+dlabel+'</b></div>'+
       '<div class="n num ed" contenteditable="true" spellcheck="false" data-iso="'+iso+'" data-f="s" data-raw="'+shp+'">'+fmt(shp)+'</div>'+
       '<div class="n num ed" contenteditable="true" spellcheck="false" data-iso="'+iso+'" data-f="q" data-raw="'+d.qty+'">'+fmt(d.qty)+'</div>'+
