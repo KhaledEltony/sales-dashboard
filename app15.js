@@ -810,15 +810,16 @@ function buildCmpImage(){
   x.fillStyle=g; x.fillRect(0,0,W,214);
   x.textAlign=rtl?'right':'left';
   var title=T('title')+' \u00b7 '+T('cmpTab');
-  fitFont(x,title,TW,'800',44,FAM); x.fillStyle='#FFFFFF'; x.fillText(title,L,96);
+  var START=rtl?R:L;
+  fitFont(x,title,TW,'800',44,FAM); x.fillStyle='#FFFFFF'; x.fillText(title,START,96);
   x.fillStyle='rgba(255,255,255,.92)'; x.font='500 26px '+FAM;
-  x.fillText(c.y1+'  \u00b7  '+c.y2, L, 150);
-  if(state.channel!=='all'){ x.fillStyle='rgba(255,255,255,.86)'; x.font='600 21px '+FAM; x.fillText(T('channel')+': '+((rtl?CH_AR:CH_EN)[state.channel]), L, 192); }
+  x.fillText(c.y1+'  \u00b7  '+c.y2, START, 150);
+  if(state.channel!=='all'){ x.fillStyle='rgba(255,255,255,.86)'; x.font='600 21px '+FAM; x.fillText(T('channel')+': '+((rtl?CH_AR:CH_EN)[state.channel]), START, 192); }
   var y=214+34;
   function colX(fr){ var acc=0; for(var q=0;q<fr.length;q++) acc+=fr[q]; return acc; }
   function drawTable(titleTxt, fr, head, rows, total){
     x.textAlign=rtl?'right':'left'; x.fillStyle='#5B6478'; x.font='800 22px '+FAM;
-    x.fillText(titleTxt, L, y); y+=titleH-8;
+    x.fillText(titleTxt, START, y); y+=titleH-8;
     var xs=[], acc=0;
     for(var i=0;i<fr.length;i++){ xs.push(acc); acc+=fr[i]; }
     x.font='800 18px '+FAM; x.fillStyle='#8E8E93';
@@ -844,15 +845,14 @@ function buildCmpImage(){
       y+=rowH;
     }
     for(var r=0;r<rows.length;r++) drawRow(rows[r],false,false);
-    drawRow(total,true,true);
+    if(total) drawRow(total,true,true);
     y+=blockGap;
   }
   function num(n){ return fmt(Math.round(n)); }
   function gcv(a,b){ var gg=gpct(b,a); return {t:(gg==null?'\u2014':pct(gg)),g:gg}; }
   drawTable(T('summary'),[0.40,0.22,0.22,0.16],[ '', String(c.y1), String(c.y2), T('growthPct')],
     [[T('valIQD'),num(c.t1.v),num(c.t2.v),gcv(c.t1.v,c.t2.v)],
-     [T('qtyLbl'),fmt(c.t1.q),fmt(c.t2.q),gcv(c.t1.q,c.t2.q)]],
-    [T('totalRow'),num(c.t1.v),num(c.t2.v),gcv(c.t1.v,c.t2.v)]);
+     [T('qtyLbl'),fmt(c.t1.q),fmt(c.t2.q),gcv(c.t1.q,c.t2.q)]],null);
   var hv=[T('catCol'),T('value')+' '+c.y1,T('value')+' '+c.y2,T('growthPct')];
   var rv=rowsV.map(function(r){ return [r.name,num(r.a),num(r.b),{t:(r.g==null?'\u2014':pct(r.g)),g:r.g}]; });
   drawTable(T('valByCat'),[0.40,0.22,0.22,0.16],hv,rv,[T('totalRow'),num(c.t1.v),num(c.t2.v),gcv(c.t1.v,c.t2.v)]);
