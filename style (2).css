@@ -186,3 +186,30 @@ html[dir="ltr"] .mcell .cv{margin-inline-end:0;margin-inline-start:0}
 .drowp.fri{background:rgba(0,122,255,.08)}
 html[data-theme="dark"] .drowp.fri{background:rgba(10,132,255,.18)}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) .drowp.fri{background:rgba(10,132,255,.18)}}
+
+.ed{outline:none;cursor:text;border-radius:6px;padding:1px 3px;transition:background .12s ease}
+.ed:hover{background:rgba(76,141,255,.10)}
+.ed:focus{background:rgba(76,141,255,.16);box-shadow:inset 0 0 0 2px var(--blue);color:var(--ink)}
+.catrow{position:sticky;top:0;background:var(--card);padding:2px 0 8px;margin-bottom:4px;border-bottom:1px solid var(--sep);z-index:2}
+.hrow{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:0 0 12px;overflow:visible}
+.hrow .selwrap{flex:0 0 auto;position:relative}
+.hrow .selbtn.sm{font-size:10.5px;padding:8px 10px;white-space:nowrap}
+.hrow .mini3{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:8px 11px;border-radius:999px;border:0;
+  background:var(--card);color:var(--blue);box-shadow:var(--sh);white-space:nowrap;cursor:pointer;font-family:inherit}
+.hrow .mini3:active{transform:scale(.97)}
+.hrow .catpanel{left:0;right:auto;min-width:236px;max-width:min(300px,86vw)}
+html[dir="rtl"] .hrow .catpanel{right:0;left:auto}
+/* v10: fit date + month labels on a 390px screen */
+.phead,.prow{grid-template-columns:1.52fr .3fr .58fr .94fr .4fr}
+.prow{padding:11px 10px}
+.phead{font-size:9px}
+.phead .n{font-size:9px;white-space:nowrap;line-height:1.1}
+.mcell{font-size:11.5px}
+.drowp .mcell,.drowp .mcell b{font-size:9.6px;letter-spacing:0}
+.drowp .n{font-size:10px}
+.totalrow .n{font-size:10px}
+.totalrow .mcell{font-size:11px}
+/* v11: month label + value column breathing room */
+.phead,.prow{grid-template-columns:1.7fr .28fr .55fr .9fr .38fr}
+.prow .mcell{font-size:10.5px}
+.totalrow .mcell{font-size:10.5px}
