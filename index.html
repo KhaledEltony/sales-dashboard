@@ -10,9 +10,8 @@
 <body>
 <header class="topbar">
   <div class="brand">مبيعات الشيبمنتات<small>تقرير المبيعات — من تصدير SAP</small></div>
-  <button class="ico" id="shareBtn" title="مشاركة الصورة" aria-label="مشاركة الصورة">&#10548;</button>
-  <button class="ico" id="refreshBtn" title="تحديث" aria-label="تحديث">&#8635;</button>
-  <button class="ico" id="themeBtn" title="الوضع الليلي" aria-label="الوضع الليلي">&#9790;</button>
+  <button class="pill" id="refreshBtn" title="تحديث" aria-label="تحديث">&#8635;</button>
+  <button class="pill" id="themeBtn" title="الوضع الليلي" aria-label="الوضع الليلي">&#127769;</button>
 </header>
 <div class="wrap">
   <div class="filter">
@@ -34,8 +33,11 @@
     <button class="btn" id="pickBtn2">اختار ملف</button>
   </div>
   <div id="content"></div>
-  <div style="text-align:center;margin:14px 0 4px"><button class="btn sec2" id="pickBtn">تحميل ملف جديد</button></div>
-  <p class="foot">الأرقام بالدينار العراقي · الكميات بالعلبة كما هي في SAP · الشيبمنت = مستند تسليم مميز</p>
+  <p class="foot" style="padding-bottom:8px">الأرقام بالدينار العراقي · الكميات بالعلبة كما هي في SAP · الشيبمنت = مستند تسليم مميز</p>
+</div>
+<div class="bottombar">
+  <button class="cta" id="shareBtn"><span>&#10548;</span> مشاركة الصورة</button>
+  <button class="pillbtn" id="pickBtn">تحميل ملف</button>
 </div>
 <div class="loading" id="loading"><div class="box"><span class="sp"></span> جاري تحليل الملف…</div></div>
 <div class="toast" id="toast"></div>

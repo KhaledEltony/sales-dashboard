@@ -202,7 +202,7 @@ function render(){
     '<div class="bigcard"><span class="k">إجمالي الكمية</span><span class="v num">'+fmt(a.total.qty)+'</span><span class="u">علبة كما هي في SAP</span></div>'+
     '<div class="bigcard"><span class="k">إجمالي القيمة</span><span class="v num">'+fmt(a.total.val)+'</span><span class="u">دينار عراقي</span></div>'+
   '</div>';
-  html+='<div class="card">'+
+  html+='<div class="hero">'+
     '<div class="sumhead"><h2>ملخص الفترة'+(state.channel==='all'?'':' — '+CH[state.channel])+'</h2><span class="period">'+esc(periodTxt)+'</span></div>'+
     '<div class="grid3">'+
       '<div class="mini"><span class="k">متوسط سعر العلبة</span><span class="v num">'+fmt(avg)+'</span><span class="s">د.ع</span></div>'+
@@ -428,7 +428,7 @@ function bindUI(){
   function themeGlyph(){
     var cur=document.documentElement.getAttribute('data-theme');
     if(!cur) cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-    el('themeBtn').textContent=(cur==='dark'?'☀':'☾');
+    el('themeBtn').textContent=(cur==='dark'?'☀️':'🌙');
   }
   themeGlyph();
   el('themeBtn').addEventListener('click',function(){
