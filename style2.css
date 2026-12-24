@@ -82,7 +82,7 @@ select{
 .hero .gchip{background:rgba(255,255,255,.22);color:#fff}
 .hero .gchip.up,.hero .gchip.down{color:#fff}
 .hero .cards3{gap:8px;margin-bottom:10px}
-.hero .bigcard{background:rgba(255,255,255,.15);box-shadow:none;border-radius:16px;padding:12px}
+.hero .bigcard{background:rgba(255,255,255,.15);box-shadow:none;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:center}
 .hero .bigcard .v{color:#fff;margin:0;font-size:clamp(24px,7vw,30px)}
 .legendline{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.95)}
 .legendline .lg{white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;scrollbar-width:none}
@@ -212,7 +212,8 @@ html[dir="rtl"] .hrow .catpanel{right:0;left:auto}
 .phead,.prow{grid-template-columns:1.7fr .28fr .55fr .9fr .38fr}
 .prow .mcell{font-size:10.5px}
 .totalrow .mcell{font-size:10.5px}
-.bigcard .gv{display:block;margin-top:5px;font-size:9.5px;font-weight:800;color:rgba(255,255,255,.95);letter-spacing:.1px}
+.bigcard .gv{display:block;margin-top:5px;font-size:9.5px;font-weight:800;color:rgba(255,255,255,.95);letter-spacing:.1px;max-width:100%}
+.bigcard .gv.na{color:rgba(255,255,255,.78)}
 .bigcard .gv i{font-style:normal;font-weight:600;opacity:.85}
 .bigcard .gv.down{color:#FFD9D9}
 /* v15: keep the one-line legend readable at 390px */
