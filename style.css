@@ -137,10 +137,10 @@ h2.sec{font-size:13px;font-weight:800;color:var(--label2);margin:18px 4px 8px}
 .pillbtn{height:50px;padding:0 18px;border-radius:var(--r2);border:0;background:var(--fill);color:var(--blue);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
 .pillbtn:active{opacity:.85}
 .foot{text-align:center;font-size:11px;color:var(--label2);padding:18px 10px 4px;line-height:1.6}
-.toast{position:fixed;bottom:86px;right:50%;transform:translate(50%,140%);background:var(--label);color:var(--card);
+.toast{position:fixed;bottom:96px;right:50%;transform:translate(50%,220%);opacity:0;pointer-events:none;background:var(--label);color:var(--card);
   padding:11px 18px;border-radius:24px;font-size:13.5px;font-weight:700;z-index:100;
   transition:transform .3s cubic-bezier(.2,.9,.3,1.2);max-width:88vw;text-align:center}
-.toast.show{transform:translate(50%,0)}
+.toast.show{transform:translate(50%,0);opacity:1}
 .loading{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:90;color:#fff;font-weight:700;font-size:15px}
 .loading .box{background:var(--card);color:var(--label);padding:20px 26px;border-radius:var(--r2);display:flex;align-items:center;gap:12px;box-shadow:var(--sh)}
 .loading .sp{width:18px;height:18px;border:2px solid var(--fill);border-top-color:var(--blue);border-radius:50%;animation:sp 1s linear infinite}
