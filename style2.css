@@ -326,6 +326,6 @@ body.compact .wrap{padding-top:6px}
   .pivot.p7 .phead>.n:nth-child(6),.pivot.p7 .prow>.n:nth-child(6){grid-area:d}
   .pivot.p7 .phead>.n:nth-child(7),.pivot.p7 .prow>.n:nth-child(7){grid-area:e}
   .pivot.p4 .prow .n,.pivot.p7 .prow .n,.pivot.p4 .totalrow .n,.pivot.p7 .totalrow .n{font-size:10px;letter-spacing:0;white-space:nowrap}
-  .pivot.p4 .phead .n,.pivot.p7 .phead .n{font-size:9px;white-space:nowrap;line-height:1.2}
+  .pivot.p4 .phead .n,.pivot.p7 .phead .n{font-size:9px;white-space:normal;line-height:1.15;overflow-wrap:anywhere}
   .pivot.p4 .prow,.pivot.p7 .prow{font-size:10px}
 }
