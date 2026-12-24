@@ -241,3 +241,25 @@ html[dir="rtl"] .hrow .catpanel{right:0;left:auto}
 .mrow .mcell{padding-inline-start:16px}
 .mrow .mcell .cv{margin-inline-end:8px;display:inline-block}
 .drowp .mcell{padding-inline-start:16px}
+/* v20: compact mode + edit confirmation */
+body.compact .prow{padding:6px 8px}
+body.compact .mcell{font-size:10.5px}
+body.compact .drowp .mcell,body.compact .drowp .mcell b{font-size:9px}
+body.compact .drowp .n,body.compact .totalrow .n{font-size:9.2px}
+body.compact .hero{padding:12px;border-radius:20px}
+body.compact .hero .bigcard{padding:9px}
+body.compact .hero .bigcard .v{font-size:clamp(19px,5.4vw,24px)}
+body.compact .hero .period{font-size:11px;margin-bottom:7px}
+body.compact .hero .cards3{gap:6px;margin-bottom:7px}
+body.compact .pivot,body.compact .phead{border-radius:16px}
+body.compact .wrap{padding-top:6px}
+#cmpBtn.on{background:var(--cta1);color:#fff}
+.modalwrap{position:fixed;inset:0;background:rgba(10,20,40,.42);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px;backdrop-filter:blur(3px)}
+.modalbox{background:var(--card);color:var(--ink);border-radius:20px;box-shadow:0 20px 50px rgba(10,30,80,.28);padding:20px;width:100%;max-width:330px;text-align:center}
+.modalbox .mq{font-size:15px;font-weight:800;margin-bottom:8px}
+.modalbox .md{font-size:13px;color:var(--label2);margin-bottom:16px;font-weight:600}
+.modalbox .md b{color:var(--ink);font-size:15px}
+.modalbox .mbtns{display:flex;gap:10px}
+.modalbox .mbtn{flex:1;border:0;border-radius:999px;padding:11px 0;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.modalbox .mbtn.ghost{background:var(--fill);color:var(--label2)}
+.modalbox .mbtn.go{background:linear-gradient(135deg,var(--cta1),var(--cta2));color:#fff}
