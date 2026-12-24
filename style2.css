@@ -309,3 +309,9 @@ body.compact .wrap{padding-top:6px}
   .pivot.p7 .prow,.pivot.p4 .prow{font-size:9.6px}
   .pivot.p7 .phead{font-size:8.6px}
 }
+
+@media(max-width:560px){
+  .pivot.p4 .prow .n,.pivot.p7 .prow .n,.pivot.p4 .totalrow .n,.pivot.p7 .totalrow .n{font-size:8.6px;letter-spacing:-.2px}
+  .pivot.p4 .phead .n,.pivot.p7 .phead .n{font-size:8.2px}
+  .pivot.p4 .prow,.pivot.p7 .prow{gap:3px}
+}
