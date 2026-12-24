@@ -1,56 +1,53 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مبيعات الشيبمنتات</title>
+<title>Shipments</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">مبيعات الشيبمنتات<small>تقرير المبيعات — من تصدير SAP</small></div>
-  <button class="pill" id="refreshBtn" title="تحديث" aria-label="تحديث">&#8635;</button>
-  <button class="pill" id="themeBtn" title="الوضع الليلي" aria-label="الوضع الليلي">&#127769;</button>
+  <div class="brand" id="brand">Shipments</div>
+  <button class="pill" id="langBtn" aria-label="Language">ع</button>
+  <button class="pill" id="refreshBtn" aria-label="Refresh">&#8635;</button>
+  <button class="pill" id="themeBtn" aria-label="Theme">&#127769;</button>
 </header>
 <div class="wrap">
   <div class="filter">
-    <label for="channel">القناة</label>
+    <label id="lblChannel" for="channel">Sales channel</label>
     <div class="selwrap">
       <select id="channel">
-        <option value="all">الكل</option>
-        <option value="obour">العبور</option>
-        <option value="direct">بيع مباشر</option>
-        <option value="retail">بيع قطاعي</option>
+        <option value="all">All</option>
+        <option value="obour">Al-Obour</option>
+        <option value="direct">Direct</option>
+        <option value="retail">Retail</option>
       </select>
     </div>
   </div>
   <div class="filter">
-    <label>الأصناف</label>
+    <label id="lblCat">Items</label>
     <div class="selwrap">
-      <button class="selbtn" id="catBtn" aria-haspopup="true">كل الأصناف</button>
+      <button class="selbtn" id="catBtn" aria-haspopup="true">All items</button>
       <div class="catpanel" id="catPanel" style="display:none"></div>
     </div>
-    <button class="dlbtn" id="dlBtn" title="تحميل الجدول الحالي كملف CSV">تحميل ملف</button>
+    <button class="dlbtn" id="dlBtn">Download</button>
   </div>
-  <div class="filebar" id="filebar" style="display:none"></div>
-  <div class="card empty" id="emptyState" style="display:none">
-    <div class="e1">&#128202;</div>
-    <h3>اختار ملف المبيعات</h3>
-    <p>صدّر استعلام المبيعات من SAP كملف Excel أو CSV، وبعدين اختار الملف هنا. التحليل بيتم على جهازك، والملف مش بيترفع لأي مكان.</p>
-    <button class="btn" id="pickBtn2">اختار ملف</button>
-  </div>
+  <p class="period" id="period"></p>
+  <div class="cards3" id="cards"></div>
   <div id="content"></div>
-  <p class="foot" style="padding-bottom:8px">الأرقام بالدينار العراقي · الكميات بالعلبة كما هي في SAP · الشيبمنت = مستند تسليم مميز</p>
+  <div class="card empty" id="emptyState" style="display:none">
+    <button class="btn" id="pickBtn2">Choose file</button>
+  </div>
 </div>
 <div class="bottombar">
-  <button class="cta" id="shareBtn"><span>&#10548;</span> مشاركة الصورة</button>
-  <button class="pillbtn" id="pickBtn">اختيار ملف</button>
+  <button class="cta" id="shareBtn"><span>&#10548;</span> <span id="shareLbl">Share image</span></button>
+  <button class="pillbtn" id="pickBtn">Choose file</button>
 </div>
-<div class="loading" id="loading"><div class="box"><span class="sp"></span> جاري تحليل الملف…</div></div>
+<div class="loading" id="loading"><div class="box"><span class="sp"></span></div></div>
 <div class="toast" id="toast"></div>
 <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,text/csv" hidden>
-
 <script src="xlsx.full.min.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
