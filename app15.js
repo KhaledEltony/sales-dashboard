@@ -13,12 +13,12 @@ var L={
    download:'Download',share:'Share image',choose:'Choose file',from:'From',to:'to',growth:'Growth',
    shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',colS:'Shipments',colQ:'Qty',colV:'Value',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'Share',upload:'Upload',vsPrev:'vs previous period',hS:'Ship.',hQ:'Qty',hV:'Value',editQ:'Apply this change?',editA:'Apply',editC:'Cancel',compact:'Compact view',vsPrevShort:'vs prev period',vsYoY:'vs same period last year',vsYoYShort:'vs last year',vsMonthYoY:'vs same month last year',vsPrevDay:'vs previous day',vsYearsN:function(n){return 'vs previous '+n+' years';},month:'Month',day:'Date',unitQty:'boxes',
    unitVal:'IQD',unitDoc:'delivery documents',total:'Total',none:'—',nodata:'No data',clear:'Clear data',all:'All',clearBtn:'Clear',
-   cats:'categories',dlDone:'File downloaded',refreshed:'Refreshed',parsed:'Rows',needFile:'Choose a file first',badFile:'Cannot read this file',sharing:'Image downloaded',reset:'Reset data',resetQ:'Delete the loaded data from this browser? You will need to upload the file again.',resetYes:'Delete',resetNo:'Cancel',resetDone:'Data cleared'},
+   cats:'categories',dlDone:'File downloaded',refreshed:'Refreshed',parsed:'Rows',needFile:'Choose a file first',badFile:'Cannot read this file',sharing:'Image downloaded',reset:'Reset data',resetQ:'Delete the loaded data from this browser? You will need to upload the file again.',resetYes:'Delete',resetNo:'Cancel',resetDone:'Data cleared',off:'OFF'},
  ar:{title:'الشيبمنتات',channel:'قناة البيع',items:'الأصناف',year:'السنة',allYears:'كل السنوات',yearsN:function(n){return n+' سنوات';},allItems:'كل الأصناف',itemsN:function(n){return n+' أصناف';},
    download:'تحميل ملف',share:'مشاركة الصورة',choose:'اختيار ملف',from:'من',to:'إلى',growth:'النمو',
    shipments:'عدد الشيبمنتات',qty:'الكمية الخارجة',value:'القيمة (دينار)',colS:'الشيبمنتات',colQ:'الكمية',colV:'القيمة',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'مشاركة',upload:'رفع ملف',vsPrev:'مقابل الفترة السابقة',hS:'شيبمنت',hQ:'كمية',hV:'قيمة',editQ:'تأكيد التعديل؟',editA:'تأكيد',editC:'إلغاء',compact:'عرض مكثّف',vsPrevShort:'مقابل الفترة السابقة',vsYoY:'مقابل نفس الفترة من العام الماضي',vsYoYShort:'مقابل العام الماضي',vsMonthYoY:'مقابل نفس الشهر من العام الماضي',vsPrevDay:'مقابل اليوم السابق',vsYearsN:function(n){return n===2?'مقابل السنتين السابقين':'مقابل '+n+' أعوام سابقة';},month:'الشهر',day:'التاريخ',unitQty:'علبة',
    unitVal:'د.ع',unitDoc:'مستند تسليم',total:'الإجمالي',none:'—',nodata:'لا توجد بيانات',clear:'مسح البيانات',all:'الكل',clearBtn:'مسح',
-   cats:'أصناف',dlDone:'تم تنزيل الملف',refreshed:'تم التحديث',parsed:'سطر',needFile:'اختر ملفاً أولاً',badFile:'تعذر قراءة الملف',sharing:'تم تنزيل الصورة',reset:'مسح البيانات',resetQ:'هل تريد مسح البيانات المحمّلة من هذا المتصفح؟ ستحتاج إلى رفع الملف مرة أخرى.',resetYes:'حذف',resetNo:'إلغاء',resetDone:'تم مسح البيانات'}
+   cats:'أصناف',dlDone:'تم تنزيل الملف',refreshed:'تم التحديث',parsed:'سطر',needFile:'اختر ملفاً أولاً',badFile:'تعذر قراءة الملف',sharing:'تم تنزيل الصورة',reset:'مسح البيانات',resetQ:'هل تريد مسح البيانات المحمّلة من هذا المتصفح؟ ستحتاج إلى رفع الملف مرة أخرى.',resetYes:'حذف',resetNo:'إلغاء',resetDone:'تم مسح البيانات',off:'OFF'}
 };
 var DATA=null, VIEW=null, state={channel:'all',open:{},cats:[],years:[],lang:'en',ovr:{},compact:(window.matchMedia&&window.matchMedia('(max-width:560px)').matches)};
 function T(k){ return L[state.lang][k]; }
@@ -425,12 +425,31 @@ function fitKpis(){
     for(i=0;i<vs.length;i++) vs[i].style.fontSize=size+'px';
   }
 }
+function monthEnd(m){
+  var dim=new Date(Date.UTC(m.y,m.mi+1,0)).getUTCDate();
+  var gmax=(DATA&&DATA.meta&&DATA.meta.to)?DATA.meta.to:(DATA&&DATA.dates?DATA.dates.slice().sort().pop():'');
+  var end=dim;
+  if(gmax){
+    var gm=gmax.slice(0,7);
+    if(gm===m.key) end=+gmax.slice(8,10);
+    else if(gm<m.key) end=0;
+  }
+  if(!end){ var ks=Object.keys(m.days).sort(); end=ks.length?+ks[ks.length-1]:0; }
+  return end;
+}
 function daysHTML(m){
   var keys=Object.keys(m.days).sort();
   if(!keys.length) return '<div class="prow"><div class="mcell">'+T('nodata')+'</div></div>';
   var h='';
-  for(var i=0;i<keys.length;i++){
-    var dk=keys[i], d=m.days[dk], iso=m.key+'-'+dk;
+  var end=monthEnd(m);
+  for(var dd=1;dd<=end;dd++){
+    var dk=String(dd).padStart(2,'0'), d=m.days[dk], iso=m.key+'-'+dk;
+    if(!d){
+      var dt0=new Date(Date.UTC(m.y,m.mi,dd));
+      var dl0=wdShort(state.lang,dt0.getUTCDay())+' '+dk+'/'+String(m.mi+1).padStart(2,'0')+'/'+m.y;
+      h+='<div class="prow drowp off"><div class="mcell"><b class="num">'+dl0+'</b></div><div class="offcell">'+esc(T('off'))+'</div></div>';
+      continue;
+    }
     var g=(VIEW&&VIEW.dayGrowth)?VIEW.dayGrowth[iso]:null;
     var gt=(g==null)?'—':pct0(g), gc=(g==null)?'':(g>=0?'up':'down');
     var shp=(d.ships!=null)?d.ships:Object.keys(d.docs).length;
@@ -560,8 +579,12 @@ function buildShareImage(){
     var m=a.months[i];
     rows.push({t:'m',m:m});
     if(state.open[m.key]){
-      var ks=Object.keys(m.days).sort();
-      for(var j=0;j<ks.length;j++){ if(rows.length>=MAXROWS) break; rows.push({t:'d',m:m,dk:ks[j],d:m.days[ks[j]]}); }
+      var endD=monthEnd(m);
+      for(var dd2=1;dd2<=endD;dd2++){
+        if(rows.length>=MAXROWS) break;
+        var dk2=String(dd2).padStart(2,'0');
+        rows.push(m.days[dk2]?{t:'d',m:m,dk:dk2,d:m.days[dk2]}:{t:'o',m:m,dk:dk2});
+      }
     }
   }
   var pgb={trucks:null,qty:null,val:null};
@@ -618,8 +641,20 @@ function buildShareImage(){
       var mg=x.createLinearGradient(56,ry,56+tw,ry+56); mg.addColorStop(0,'#4C8DFF'); mg.addColorStop(1,'#0A5BFF');
       x.fillStyle=mg; x.fillRect(56,ry,tw,56);
     }
+    else if(r.t==='o'){ x.fillStyle='#33383F'; x.fillRect(56,ry,tw,56); }
     else if(r.t==='d' && new Date(Date.UTC(r.m.y,r.m.mi,+r.dk)).getUTCDay()===5){ x.fillStyle='#EAF2FF'; x.fillRect(56,ry,tw,56); }
     else if(j2%2===1){ x.fillStyle='#F7F9FC'; x.fillRect(56,ry,tw,56); }
+    if(r.t==='o'){
+      var dl0=WDS[state.lang][new Date(Date.UTC(r.m.y,r.m.mi,+r.dk)).getUTCDay()]+' '+r.dk+'/'+String(r.m.mi+1).padStart(2,'0')+'/'+r.m.y;
+      x.fillStyle='#FFFFFF'; x.font='600 22px '+FAM; x.textAlign=rtl?'right':'left';
+      x.fillText('   '+dl0, xM, ry+36);
+      var nL=rtl?56:(56+tw-colG-colV-colQ-colT);
+      var nR=rtl?(56+colG+colV+colQ+colT):(56+tw);
+      x.textAlign='center'; x.fillStyle='#F2F4F7'; x.font='800 21px '+FAM;
+      x.fillText('OFF', (nL+nR)/2, ry+36);
+      x.textAlign=rtl?'right':'left';
+      continue;
+    }
     x.fillStyle=isMonth?'#FFFFFF':'#0B1220';
     var gt,gc2;
     if(r.t==='m'||r.t==='t'){ gt=(r.m.growth==null)?'\u2014':pct0(r.m.growth); gc2=r.m.growth; }
