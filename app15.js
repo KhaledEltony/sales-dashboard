@@ -111,6 +111,7 @@ var ALIAS={
   itemcat:['itemcategory','category','itemgroupname']
 };
 function findCol(hdr,keys){ for(var i=0;i<hdr.length;i++){ if(keys.indexOf(norm(hdr[i]))>=0) return i; } return -1; }
+function findColPrefer(hdr,keys){ for(var k=0;k<keys.length;k++){ for(var i=0;i<hdr.length;i++){ if(norm(hdr[i])===keys[k]) return i; } } return -1; }
 function toDate(v){
   if(v==null||v==='') return null;
   if(v instanceof Date){ if(isNaN(v)) return null; return new Date(Date.UTC(v.getFullYear(),v.getMonth(),v.getDate())); }
@@ -168,7 +169,7 @@ function buildFromAOA(aoa){
   var hdr=aoa[hi];
   var cD=findCol(hdr,ALIAS.date), cDoc=findCol(hdr,ALIAS.doc), cV=findCol(hdr,ALIAS.vendor),
       cQ=findCol(hdr,ALIAS.qty), cVal=findCol(hdr,ALIAS.value), cCh=findCol(hdr,ALIAS.channel),
-      cPr=findCol(hdr,ALIAS.price), cIt=findCol(hdr,ALIAS.item), cItN=findCol(hdr,ALIAS.itemname), cItC=findCol(hdr,ALIAS.itemcat);
+      cPr=findCol(hdr,ALIAS.price), cIt=findCol(hdr,ALIAS.item), cItN=findCol(hdr,ALIAS.itemname), cItC=findColPrefer(hdr,ALIAS.itemcat);
   if(cD<0||cDoc<0) throw new Error('date/doc');
   if(cVal<0&&cPr<0) throw new Error('value');
   var dateIdx={}, dates=[], docIdx={}, docs=[], rows=[], minD=null, maxD=null, skipped=0;
