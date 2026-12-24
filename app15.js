@@ -456,6 +456,8 @@ function buildShareImage(){
   if(state.channel!=='all') filters.push(T('channel')+': '+(rtl?CH_AR:CH_EN)[state.channel]);
   if(state.cats.length) filters.push(T('items')+': '+catLabel());
 
+  var pgImg=periodGrowth();
+  if(pgImg&&pgImg.from){ from=pgImg.from; to=pgImg.to; }
   var rows=[], MAXROWS=200;
   for(var i=0;i<a.months.length;i++){
     var m=a.months[i];
@@ -481,7 +483,6 @@ function buildShareImage(){
   if(selParts.length && filters.length){ x.fillStyle='rgba(255,255,255,.86)'; x.font='600 21px '+FAM; x.fillText(filters.join('   \u00b7   '), L0, 192); }
   // figures: plain text, no boxes
   var cw=Math.floor((W-112)/3);
-  var pgImg=periodGrowth();
   var pgb={trucks:null,qty:null,val:null};
   if(pgImg){ pgb.trucks=growthPct(a.total.trucks,pgImg.base.trucks); pgb.qty=growthPct(a.total.qty,pgImg.base.qty); pgb.val=growthPct(a.total.val,pgImg.base.val); }
   var items=[[T('shipments'),fmt(a.total.trucks)],[T('qty'),fmt(a.total.qty)],[T('value'),fmt(a.total.val)]];
@@ -526,7 +527,12 @@ function buildShareImage(){
     var label=(r.t==='d')?(WDS[state.lang][new Date(Date.UTC(r.m.y,r.m.mi,+r.dk)).getUTCDay()]+' '+r.dk+'/'+String(r.m.mi+1).padStart(2,'0')+'/'+r.m.y)
              :(r.t==='t'?T('total'):(monthName(r.m.mi)+' '+r.m.y));
     if(r.t==='d'){ x.font='600 22px '+FAM; x.fillText('   '+label, xM, ry+36); }
-    else { fitFont(x,label,monthMax,'700',24,FAM); x.fillText(label, xM, ry+36); }
+    else {
+      x.fillStyle=isMonth?'rgba(255,255,255,.95)':'#5B6478'; x.font='700 22px '+FAM;
+      x.fillText(state.open[r.m.key]?'\u25be':'\u25b8', xM, ry+36);
+      x.fillStyle=isMonth?'#FFFFFF':'#0B1220';
+      fitFont(x,label,monthMax-30,'700',24,FAM); x.fillText(label, xM+24, ry+36);
+    }
     x.font='600 22px '+FAM;
     var tr=(r.t==='d')?((r.d.ships!=null)?r.d.ships:Object.keys(r.d.docs).length):r.m.trucks;
     var qv=(r.t==='d')?r.d.qty:r.m.qty, vl=(r.t==='d')?r.d.val:r.m.val;
