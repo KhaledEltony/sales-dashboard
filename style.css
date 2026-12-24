@@ -199,3 +199,13 @@ html[data-theme="dark"] .drowp.fri{background:rgba(10,132,255,.18)}
 .hrow .mini3:active{transform:scale(.97)}
 .hrow .catpanel{left:0;right:auto;min-width:236px;max-width:min(300px,86vw)}
 html[dir="rtl"] .hrow .catpanel{right:0;left:auto}
+/* v10: fit date + month labels on a 390px screen */
+.phead,.prow{grid-template-columns:1.52fr .3fr .58fr .94fr .4fr}
+.prow{padding:11px 10px}
+.phead{font-size:9px}
+.phead .n{font-size:9px;white-space:nowrap;line-height:1.1}
+.mcell{font-size:11.5px}
+.drowp .mcell,.drowp .mcell b{font-size:9.6px;letter-spacing:0}
+.drowp .n{font-size:10px}
+.totalrow .n{font-size:10px}
+.totalrow .mcell{font-size:11px}
