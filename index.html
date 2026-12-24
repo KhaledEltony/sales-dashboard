@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shipping Report</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="style2.css?v=23">
+<link rel="stylesheet" href="style2.css?v=24">
 </head>
 <body>
 <header class="topbar">
@@ -16,6 +16,7 @@
   <button class="pill" id="cmpBtn" aria-label="Compact view">&#9636;</button>
 </header>
 <div class="wrap">
+  <div class="viewtabs"><button class="vtab on" id="tabDay">Day report</button><button class="vtab" id="tabCmp">Comparison</button></div>
   <div class="filter">
     <label id="lblChannel" for="channel">Sales channel</label>
     <div class="selwrap">
@@ -49,6 +50,6 @@
 <div class="toast" id="toast"></div>
 <input type="file" id="fileInput" accept=".xlsx,.xls,.csv,text/csv" hidden>
 <script src="xlsx.full.min.js"></script>
-<script src="app15.js?v=27"></script>
+<script src="app15.js?v=28"></script>
 </body>
 </html>
