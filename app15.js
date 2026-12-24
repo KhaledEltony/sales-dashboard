@@ -460,7 +460,7 @@ function buildShareImage(){
     }
   }
   var headH=214, figH=150, tabTop=headH+figH+16;
-  var W=1080, H=tabTop+56+rows.length*56+56;
+  var W=1080, H=tabTop+56+rows.length*56+56+104;
   var c=document.createElement('canvas'); c.width=W; c.height=H;
   var x=c.getContext('2d');
   x.fillStyle='#FFFFFF'; x.fillRect(0,0,W,H);
@@ -527,6 +527,13 @@ function buildShareImage(){
     if(gc2==null){ x.fillStyle=isMonth?'#FFFFFF':'#8E8E93'; x.font='600 20px '+FAM; x.fillText('\u2014',xG,ry+36); }
     else { x.fillStyle=isMonth?'#FFFFFF':(gc2>=0?'#1A9E4B':'#D70015'); x.font='700 20px '+FAM; x.fillText(gt,xG,ry+36); }
   }
+  // footer
+  x.textAlign='center';
+  x.fillStyle='#8E8E93'; x.font='600 20px '+FAM;
+  x.fillText('\u0627\u0644\u0634\u0631\u0643\u0629 \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0627\u0644\u0645\u062a\u062d\u062f\u0629 \u2014 UAC', W/2, H-58);
+  x.font='500 18px '+FAM;
+  x.fillText('Design by Khaled Eltony', W/2, H-28);
+  x.textAlign=rtl?'right':'left';
   return c;
 }
 function shareImage(){
