@@ -2,6 +2,7 @@
 'use strict';
 var MONTHS={en:['January','February','March','April','May','June','July','August','September','October','November','December'],
             ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']};
+var WD={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ar:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']};
 var CHCODE={obour:0,direct:1,retail:2};
 var CATS_AR=['تمرية','بسكويت محشي وريو','كرواسون','كيك','نودلز','شعيرية','باستا','غير مصنف'];
 var CATS_EN=['Date bars','Stuffed biscuit & Rio','Croissant','Cake','Noodles','Vermicelli','Pasta','Unclassified'];
@@ -10,12 +11,12 @@ var CH_AR={all:'الكل',obour:'العبور',direct:'بيع مباشر',retail
 var L={
  en:{title:'Shipments',channel:'Sales channel',items:'Items',year:'Year',allYears:'All years',yearsN:function(n){return n+' years';},allItems:'All items',itemsN:function(n){return n+' items';},
    download:'Download',share:'Share image',choose:'Choose file',from:'From',to:'to',growth:'Growth',
-   shipments:'Shipments',qty:'Quantity',value:'Value',month:'Month',day:'Date',unitQty:'boxes',
+   shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',colS:'الشيبمنتات',colQ:'الكمية',colV:'القيمة',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'مشاركة',colS:'Shipments',colQ:'Qty',colV:'Value',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'Share',month:'Month',day:'Date',unitQty:'boxes',
    unitVal:'IQD',unitDoc:'delivery documents',total:'Total',none:'—',nodata:'No data',clear:'Clear data',all:'All',clearBtn:'Clear',
    cats:'categories',dlDone:'File downloaded',refreshed:'Refreshed',parsed:'Rows',needFile:'Choose a file first',badFile:'Cannot read this file',sharing:'Image downloaded'},
  ar:{title:'الشيبمنتات',channel:'قناة البيع',items:'الأصناف',year:'السنة',allYears:'كل السنوات',yearsN:function(n){return n+' سنوات';},allItems:'كل الأصناف',itemsN:function(n){return n+' أصناف';},
    download:'تحميل ملف',share:'مشاركة الصورة',choose:'اختيار ملف',from:'من',to:'إلى',growth:'النمو',
-   shipments:'الشيبمنتات',qty:'الكمية',value:'القيمة',month:'الشهر',day:'التاريخ',unitQty:'علبة',
+   shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',month:'الشهر',day:'التاريخ',unitQty:'علبة',
    unitVal:'د.ع',unitDoc:'مستند تسليم',total:'الإجمالي',none:'—',nodata:'لا توجد بيانات',clear:'مسح البيانات',all:'الكل',clearBtn:'مسح',
    cats:'أصناف',dlDone:'تم تنزيل الملف',refreshed:'تم التحديث',parsed:'سطر',needFile:'اختر ملفاً أولاً',badFile:'تعذر قراءة الملف',sharing:'تم تنزيل الصورة'}
 };
@@ -215,9 +216,9 @@ function render(){
   el('period').innerHTML='<span>'+T('from')+' '+esc(dstr(from))+' '+T('to')+' '+esc(dstr(to))+'</span>'+
     '<span class="gchip '+(g==null?'':(g>=0?'up':'down'))+'">'+T('growth')+': '+(g==null?'—':pct(g))+'</span>';
   el('cards').innerHTML=
-    '<div class="bigcard"><span class="k">'+T('shipments')+'</span><span class="v num">'+fmt(a.total.trucks)+'</span><span class="u">'+T('unitDoc')+'</span></div>'+
-    '<div class="bigcard"><span class="k">'+T('qty')+'</span><span class="v num">'+fmt(a.total.qty)+'</span><span class="u">'+T('unitQty')+'</span></div>'+
-    '<div class="bigcard"><span class="k">'+T('value')+'</span><span class="v num">'+fmt(a.total.val)+'</span><span class="u">'+T('unitVal')+'</span></div>';
+    '<div class="bigcard"><span class="v num">'+fmt(a.total.trucks)+'</span></div>'+
+    '<div class="bigcard"><span class="v num">'+fmt(a.total.qty)+'</span></div>'+
+    '<div class="bigcard"><span class="v num">'+fmt(a.total.val)+'</span></div>';
   var html='<div class="pivot">'+
     '<div class="phead"><div class="mcell">'+T('month')+'</div><div class="n">'+T('shipments')+'</div><div class="n">'+T('qty')+'</div><div class="n">'+T('value')+'</div><div class="n">'+T('growth')+'</div></div>';
   for(var mi=0;mi<a.months.length;mi++){
@@ -249,7 +250,9 @@ function daysHTML(m){
     var dk=keys[i], d=m.days[dk], iso=m.key+'-'+dk;
     var g=(VIEW&&VIEW.dayGrowth)?VIEW.dayGrowth[iso]:null;
     var gt=(g==null)?'—':pct0(g), gc=(g==null)?'':(g>=0?'up':'down');
-    h+='<div class="prow drowp"><div class="mcell"><b class="num">'+dk+'/'+String(m.mi+1).padStart(2,'0')+'/'+String(m.y).slice(2)+'</b></div>'+
+    var dt=new Date(Date.UTC(m.y,m.mi,+dk));
+    var dlabel=WD[state.lang][dt.getUTCDay()]+' '+dk+'/'+String(m.mi+1).padStart(2,'0')+'/'+m.y;
+    h+='<div class="prow drowp'+(dt.getUTCDay()===5?' fri':'')+'"><div class="mcell"><b class="num">'+dlabel+'</b></div>'+
       '<div class="n num">'+Object.keys(d.docs).length+'</div><div class="n num">'+fmt(d.qty)+'</div>'+
       '<div class="n num val">'+fmt(d.val)+'</div><div class="n num gcell '+gc+'">'+gt+'</div></div>';
   }
@@ -283,7 +286,7 @@ function buildYearPanel(){
     bx[j].addEventListener('change',function(){
       var y=parseInt(this.getAttribute('data-yi'),10), k=state.years.indexOf(y);
       if(this.checked){ if(k<0) state.years.push(y); } else if(k>=0){ state.years.splice(k,1); }
-      el('yearBtn').textContent=yearLabel(); render();
+      if(el('yearBtn')) el('yearBtn').textContent=yearLabel(); render();
     });
   }
   el('yearAll').addEventListener('click',function(){ state.years=[]; buildYearPanel(); el('yearBtn').textContent=yearLabel(); render(); });
@@ -401,12 +404,13 @@ function buildShareImage(){
   for(var j2=0;j2<rows.length;j2++){
     var r=rows[j2], ry=ty+60+j2*58;
     if(j2%2===1){ x.fillStyle='#F4F6FA'; x.fillRect(58,ry,tw-4,58); }
+    if(r.t==='d' && new Date(Date.UTC(r.m.y,r.m.mi,+r.dk)).getUTCDay()===5){ x.fillStyle='#E6F0FF'; x.fillRect(58,ry,tw-4,58); }
     x.fillStyle='#0B1220';
     var gt, gc2;
     if(r.t==='m'||r.t==='t'){ gt=(r.m.growth==null)?'—':pct0(r.m.growth); gc2=r.m.growth; }
     else { var dg=a.dayGrowth[r.m.key+'-'+r.dk]; gt=(dg==null)?'—':pct0(dg); gc2=dg; }
     x.font=(r.t==='m'?'700 24px ':'600 22px ')+FAM;
-    var label = (r.t==='d') ? (r.dk+'/'+String(r.m.mi+1).padStart(2,'0')+'/'+String(r.m.y).slice(2))
+    var label = (r.t==='d') ? (WD[state.lang][new Date(Date.UTC(r.m.y,r.m.mi,+r.dk)).getUTCDay()]+' '+r.dk+'/'+String(r.m.mi+1).padStart(2,'0')+'/'+r.m.y)
               : (r.t==='t' ? T('total') : (monthName(r.m.mi)+' '+r.m.y));
     if(r.t==='d') x.fillText('   '+label,xM,ry+38); else x.fillText(label,xM,ry+38);
     x.font='600 22px '+FAM;
@@ -449,8 +453,10 @@ function applyLang(lang){
   el('lblChannel').textContent=T('channel');
   el('lblCat').textContent=T('items');
   el('dlBtn').textContent=T('download');
-  el('lblYear').textContent=T('year');
+  if(el('lblYear')) el('lblYear').textContent=T('year');
   el('shareLbl').textContent=T('share');
+  if(el('legend')) el('legend').textContent=T('legend');
+  if(el('shareBtn2')) el('shareBtn2').textContent=T('shareBtn');
   el('pickBtn').textContent=T('choose');
   el('pickBtn2').textContent=T('choose');
   el('langBtn').textContent=rtl?'EN':'ع';
@@ -459,7 +465,7 @@ function applyLang(lang){
   buildCatPanel();
   el('catBtn').textContent=catLabel();
   buildYearPanel();
-  el('yearBtn').textContent=yearLabel();
+  if(el('yearBtn')) el('yearBtn').textContent=yearLabel();
   render();
 }
 async function loadStored(){
@@ -500,15 +506,17 @@ async function handleFile(file){
   }catch(err){ toast(T('badFile')); console.warn(err); }
   finally{ el('loading').style.display='none'; }
 }
+function on(id,ev,fn){ var e=el(id); if(e) e.addEventListener(ev,fn); }
 function bindUI(){
-  el('fileInput').addEventListener('change',function(){ if(this.files&&this.files[0]) handleFile(this.files[0]); this.value=''; });
-  el('pickBtn').addEventListener('click',function(){ el('fileInput').click(); });
-  el('pickBtn2').addEventListener('click',function(){ el('fileInput').click(); });
-  el('shareBtn').addEventListener('click',shareImage);
-  el('dlBtn').addEventListener('click',downloadCSV);
-  el('langBtn').addEventListener('click',function(){ applyLang(state.lang==='ar'?'en':'ar'); });
-  el('yearBtn').addEventListener('click',function(e){ e.stopPropagation(); var p=el('yearPanel'); p.style.display=(p.style.display==='block')?'none':'block'; });
-  el('catBtn').addEventListener('click',function(e){ e.stopPropagation(); var p=el('catPanel'); p.style.display=(p.style.display==='block')?'none':'block'; });
+  on('fileInput','change',function(){ if(this.files&&this.files[0]) handleFile(this.files[0]); this.value=''; });
+  on('pickBtn','click',function(){ el('fileInput').click(); });
+  on('pickBtn2','click',function(){ el('fileInput').click(); });
+  on('shareBtn','click',shareImage);
+  on('shareBtn2','click',shareImage);
+  on('dlBtn','click',downloadCSV);
+  on('langBtn','click',function(){ applyLang(state.lang==='ar'?'en':'ar'); });
+  on('yearBtn','click',function(e){ e.stopPropagation(); var p=el('yearPanel'); p.style.display=(p.style.display==='block')?'none':'block'; });
+  on('catBtn','click',function(e){ e.stopPropagation(); var p=el('catPanel'); p.style.display=(p.style.display==='block')?'none':'block'; });
   document.addEventListener('click',function(e){
     ['catPanel','yearPanel'].forEach(function(id){
       var p=el(id); if(!p||p.style.display!=='block') return;
@@ -516,14 +524,14 @@ function bindUI(){
       p.style.display='none';
     });
   });
-  el('channel').addEventListener('change',function(){ state.channel=this.value; render(); });
-  el('refreshBtn').addEventListener('click',async function(){
+  on('channel','change',function(){ state.channel=this.value; render(); });
+  on('refreshBtn','click',async function(){
     var b=this; b.classList.add('spin'); setTimeout(function(){b.classList.remove('spin');},700);
     var ok=false; try{ ok=await loadStored(); }catch(e){}
     if(!ok&&typeof SEED!=='undefined'&&SEED) DATA=SEED;
     if(DATA){ render(); toast(T('refreshed')); }
   });
-  el('themeBtn').addEventListener('click',function(){
+  on('themeBtn','click',function(){
     var cur=document.documentElement.getAttribute('data-theme');
     if(!cur) cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
     var nxt=cur==='dark'?'light':'dark';
