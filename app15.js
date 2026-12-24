@@ -494,7 +494,7 @@ function buildShareImage(){
     var gb=(i2===0)?pgb.trucks:(i2===1)?pgb.qty:pgb.val;
     if(gb!=null){
       x.fillStyle=gb>=0?'#1A9E4B':'#D70015'; x.font='700 19px '+FAM;
-      var gl=(gb>=0?'\u25b2 ':'\u25bc ')+pct0(gb)+' '+(pgImg.label==='yoy'?T('vsYoY'):T('vsPrev'));
+      var gl=(gb>=0?'\u25b2 ':'\u25bc ')+'\u202A'+pct0(gb)+'\u202C'+' '+(pgImg.label==='yoy'?T('vsYoY'):T('vsPrev'));
       fitFont(x,gl,cw-24,'700',19,FAM); x.fillText(gl, tx, headH+132);
     }
   }
@@ -531,7 +531,8 @@ function buildShareImage(){
     x.fillText(fmt(tr),xS,ry+36); x.fillText(fmt(qv),xQ,ry+36);
     x.font='700 22px '+FAM; x.fillText(fmt(vl),xV,ry+36);
     if(gc2==null){ x.fillStyle=isMonth?'#FFFFFF':'#8E8E93'; x.font='600 20px '+FAM; x.fillText('\u2014',xG,ry+36); }
-    else { x.fillStyle=isMonth?'#FFFFFF':(gc2>=0?'#1A9E4B':'#D70015'); x.font='700 20px '+FAM; x.fillText(gt,xG,ry+36); }
+    else { x.fillStyle=isMonth?'#FFFFFF':(gc2>=0?'#1A9E4B':'#D70015'); x.font='700 20px '+FAM;
+      x.fillText('\u202A'+gt+'\u202C',xG,ry+36); }
   }
   // footer
   x.textAlign='center';
