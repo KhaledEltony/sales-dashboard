@@ -229,3 +229,11 @@ html[dir="rtl"] .hrow .catpanel{right:0;left:auto}
 /* v17: legend fits on one line at 390px */
 .legendline .lg{font-size:8px;letter-spacing:-.2px}
 .sharemini{padding:6px 11px;font-size:10.5px}
+/* v18: month column wide enough for the full month name on the page */
+.phead,.prow{grid-template-columns:2.05fr .26fr .5fr .86fr .34fr}
+.prow .mcell{font-size:9.8px}
+.totalrow .mcell{font-size:9.8px}
+.drowp .mcell,.drowp .mcell b{font-size:9.2px}
+.drowp .n{font-size:9.2px}
+.totalrow .n{font-size:9.4px}
+.phead .n{font-size:8.6px}
