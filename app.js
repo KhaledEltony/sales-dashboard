@@ -362,26 +362,22 @@ function buildShareImage(){
   // table
   var ty=cy+chh+56, tw=W-112, colV=300, colQ=210, colT=150;
   roundRect(x,56,ty,tw,60+rowsN*58,26); x.fillStyle='#ffffff'; x.fill();
-  var xR=56+tw-24;
-  x.fillStyle='#6e6e73'; x.font='700 22px '+FAM;
+  var xR=56+tw-24, xVal=56+colV-18, xQty=56+colV+colQ-18, xShip=56+colV+colQ+colT-18;
+  x.fillStyle='#6e6e73'; x.font='700 22px '+FAM; x.textAlign='right';
   x.fillText('الشهر', xR, ty+40);
-  x.textAlign='left';
-  x.fillText('شيبمنت', 56+colV+colQ+colT-16, ty+40);
-  x.fillText('الكمية', 56+colV+colQ-16, ty+40);
-  x.fillText('القيمة (د.ع)', 56+colV-16, ty+40);
-  x.textAlign='right';
+  x.fillText('شيبمنت', xShip, ty+40);
+  x.fillText('الكمية', xQty, ty+40);
+  x.fillText('القيمة (د.ع)', xVal, ty+40);
   for(var j=0;j<rowsN;j++){
     var mm=a.months[j], ry=ty+60+j*58;
     if(j%2===1){ x.fillStyle='#f7f7fa'; x.fillRect(58,ry,tw-4,58); }
     x.fillStyle='#1c1c1e'; x.font='700 26px '+FAM;
     x.fillText(MONTHS_AR[mm.mi]+' '+mm.y, xR, ry+38);
-    x.font='600 24px '+FAM;
-    x.textAlign='left';
-    x.fillText(fmt(mm.trucks), 56+colV+colQ+colT-16, ry+38);
-    x.fillText(fmt(mm.qty), 56+colV+colQ-16, ry+38);
+    x.font='600 24px '+FAM; x.textAlign='right';
+    x.fillText(fmt(mm.trucks), xShip, ry+38);
+    x.fillText(fmt(mm.qty), xQty, ry+38);
     x.font='700 24px '+FAM;
-    x.fillText(fmt(mm.val), 56+colV-16, ry+38);
-    x.textAlign='right';
+    x.fillText(fmt(mm.val), xVal, ry+38);
   }
   x.fillStyle='#8e8e93'; x.font='500 22px '+FAM; x.textAlign='center';
   x.fillText('تم إنشاء الصورة من صفحة مبيعات الشيبمنتات — '+arDate(to), W/2, H-34);
