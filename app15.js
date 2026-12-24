@@ -22,7 +22,7 @@ var L={
 };
 var DATA=null, VIEW=null, state={channel:'all',open:{},cats:[],years:[],lang:'en',view:'day',ovr:{},compact:(window.matchMedia&&window.matchMedia('(max-width:560px)').matches)};
 function T(k){ return L[state.lang][k]; }
-var WDSG={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ar:['أحد','اثن','ثلا','أرب','خمي','جمع','سبت']};
+var WDSG={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ar:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']};
 function wdShort(lang,dow){ return WDSG[lang][dow]; }
 function catList(){
   if(DATA&&DATA.cats&&DATA.cats.length) return DATA.cats;
@@ -563,7 +563,7 @@ function daysHTML(m){
     var dk=String(dd).padStart(2,'0'), d=m.days[dk], iso=m.key+'-'+dk;
     if(!d){
       var dt0=new Date(Date.UTC(m.y,m.mi,dd));
-      var dl0=wdShort(state.lang,dt0.getUTCDay())+' '+dk+'/'+String(m.mi+1).padStart(2,'0')+'/'+m.y;
+      var dl0=wdShort(state.lang,dt0.getUTCDay())+' '+dk+'/'+String(m.mi+1).padStart(2,'0')+'/'+m.y+' \u2014 '+T('off');
       h+='<div class="prow drowp off"><div class="mcell"><b class="num">'+dl0+'</b></div><div class="offcell">'+esc(T('off'))+'</div></div>';
       continue;
     }
@@ -676,7 +676,7 @@ function buildShareImage(){
   var from=meta.from||ds[0], to=meta.to||ds[ds.length-1];
   var FAM='-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,Arial';
   var rtl=(state.lang==='ar');
-  var WDS={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ar:['أحد','اثن','ثلا','أرب','خمي','جمع','سبت']};
+  var WDS={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ar:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']};
   // headline: what is actually filtered / selected
   var selParts=[];
   var openKeys=Object.keys(state.open||{}).filter(function(k){ return state.open[k]; });
@@ -763,7 +763,7 @@ function buildShareImage(){
     else if(r.t==='d' && new Date(Date.UTC(r.m.y,r.m.mi,+r.dk)).getUTCDay()===5){ x.fillStyle='#EAF2FF'; x.fillRect(56,ry,tw,56); }
     else if(j2%2===1){ x.fillStyle='#F7F9FC'; x.fillRect(56,ry,tw,56); }
     if(r.t==='o'){
-      var dl0=WDS[state.lang][new Date(Date.UTC(r.m.y,r.m.mi,+r.dk)).getUTCDay()]+' '+r.dk+'/'+String(r.m.mi+1).padStart(2,'0')+'/'+r.m.y;
+      var dl0=WDS[state.lang][new Date(Date.UTC(r.m.y,r.m.mi,+r.dk)).getUTCDay()]+' '+r.dk+'/'+String(r.m.mi+1).padStart(2,'0')+'/'+r.m.y+' \u2014 OFF';
       x.fillStyle='#FFFFFF'; x.font='600 22px '+FAM; x.textAlign=rtl?'right':'left';
       x.fillText('   '+dl0, xM, ry+36);
       var nL=rtl?56:(56+tw-colG-colV-colQ-colT);
