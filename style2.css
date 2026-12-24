@@ -336,3 +336,7 @@ body.compact .wrap{padding-top:6px}
   .drowp .mcell{font-size:10.5px}
   .drowp .mcell b{font-size:10.5px;white-space:nowrap}
 }
+
+.prow.off .offone{grid-column:1/-1;text-align:center;white-space:nowrap;font-weight:800;letter-spacing:.02em;color:#F2F4F7}
+.prow.off .offone b{color:#F2F4F7}
+@media(max-width:560px){.prow.off .offone{font-size:11px}}
