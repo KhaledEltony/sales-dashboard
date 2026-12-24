@@ -292,3 +292,16 @@ body.compact .wrap{padding-top:6px}
 .gbasis{font-size:11px;font-weight:600;color:var(--label2);padding:0 4px 6px;text-align:start}
 .hero .bigcard .v{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:clip;display:block;transition:none}
 .bigcard .gv{white-space:normal;overflow-wrap:anywhere;line-height:1.3;max-width:100%;word-break:break-word}
+
+.viewtabs{display:flex;gap:6px;margin:8px 0 10px}
+.vtab{border:0;background:var(--fill);color:var(--label2);font:inherit;font-weight:800;font-size:12px;padding:8px 14px;border-radius:999px;cursor:pointer}
+.vtab.on{background:var(--blue);color:#fff}
+.cblock{background:var(--card);border-radius:var(--r2);box-shadow:var(--sh);padding:12px;margin-bottom:12px;overflow-x:auto}
+.ctitle{font-size:12px;font-weight:800;color:var(--label2);margin:2px 4px 8px}
+.ctab{font-size:11.5px;min-width:520px}
+.ctab .chead,.ctab .crow{display:grid;gap:4px;align-items:center;padding:7px 8px}
+.csum .chead,.csum .crow,.ccat .chead,.ccat .crow{grid-template-columns:1.6fr 1fr 1fr .85fr}
+.cmon .chead,.cmon .crow{grid-template-columns:1.1fr 1fr 1fr .8fr 1fr 1fr .8fr}
+.ctab .chead{font-weight:800;color:var(--label2);font-size:10.5px}
+.ctab .crow{border-bottom:1px solid var(--sep)}
+.ctab .crow.total{font-weight:800;background:var(--fill2);border-top:2px solid var(--sep)}
