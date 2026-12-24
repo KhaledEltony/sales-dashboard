@@ -391,6 +391,21 @@ function cmpSum(c){
       cmpCard(T('growthPct'), (gq==null?'\u2014':pct0(gq)))+
     '</div></div>';
 }
+function cmpRows(c,kind){
+  var rows=[];
+  for(var k in c.cat){ if(!c.cat.hasOwnProperty(k)) continue;
+    var o=c.cat[k], a=(kind==='v')?o.v1:o.q1, b=(kind==='v')?o.v2:o.q2;
+    if(a===0&&b===0) continue;
+    rows.push({i:+k,name:catName(+k),a:a,b:b,g:gpct(b,a)});
+  }
+  rows.sort(function(x,y){
+    if(x.g==null&&y.g==null) return y.b-x.b;
+    if(x.g==null) return 1;
+    if(y.g==null) return -1;
+    return y.g-x.g;
+  });
+  return rows;
+}
 function cmpCat(c,kind){
   var rows=cmpRows(c,kind);
   var lbl=(kind==='v')?T('value'):T('qtyLbl');
