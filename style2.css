@@ -298,10 +298,13 @@ body.compact .wrap{padding-top:6px}
 .vtab.on{background:var(--blue);color:#fff}
 .cblock{background:var(--card);border-radius:var(--r2);box-shadow:var(--sh);padding:12px;margin-bottom:12px;overflow-x:auto}
 .ctitle{font-size:12px;font-weight:800;color:var(--label2);margin:2px 4px 8px}
-.ctab{font-size:11.5px;min-width:520px}
+.ctab{font-size:11.5px}
+.ctab .crow,.ctab .chead{min-width:0}
 .ctab .chead,.ctab .crow{display:grid;gap:4px;align-items:center;padding:7px 8px}
 .csum .chead,.csum .crow,.ccat .chead,.ccat .crow{grid-template-columns:1.6fr 1fr 1fr .85fr}
-.cmon .chead,.cmon .crow{grid-template-columns:1.1fr 1fr 1fr .8fr 1fr 1fr .8fr}
+.cmon .chead,.cmon .crow{grid-template-columns:1.1fr 1fr 1fr .8fr 1fr 1fr .8fr;min-width:560px}
 .ctab .chead{font-weight:800;color:var(--label2);font-size:10.5px}
 .ctab .crow{border-bottom:1px solid var(--sep)}
 .ctab .crow.total{font-weight:800;background:var(--fill2);border-top:2px solid var(--sep)}
+
+@media(max-width:520px){.ctab{font-size:10px}.ctab .crow,.ctab .chead{padding:6px 4px;gap:2px}}
