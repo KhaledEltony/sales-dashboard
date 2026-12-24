@@ -318,7 +318,7 @@ function render(){
   function gline(cur,base){
     var v=pg?growthPct(cur,base):null;
     if(v==null) return '';
-    return '<span class="gv '+(v>=0?'up':'down')+'">'+(v>=0?'\u25b2':'\u25bc')+' '+pct0(v)+' <i>'+(pg.label==='yoy'?T('vsYoY'):T('vsPrev'))+'</i></span>';
+    return '<span class="gv '+(v>=0?'up':'down')+'">'+(v>=0?'\u25b2':'\u25bc')+' '+pct0(v)+' <i>'+(pg.label==='yoy'?T('vsYoYShort'):T('vsPrevShort'))+'</i></span>';
   }
   el('cards').innerHTML=
     '<div class="bigcard"><span class="v num">'+fmt(a.total.trucks)+'</span>'+(pg?gline(a.total.trucks,pg.base.trucks):'')+'</div>'+
