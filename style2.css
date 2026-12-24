@@ -296,15 +296,16 @@ body.compact .wrap{padding-top:6px}
 .viewtabs{display:flex;gap:6px;margin:8px 0 10px}
 .vtab{border:0;background:var(--fill);color:var(--label2);font:inherit;font-weight:800;font-size:12px;padding:8px 14px;border-radius:999px;cursor:pointer}
 .vtab.on{background:var(--blue);color:#fff}
-.cblock{background:var(--card);border-radius:var(--r2);box-shadow:var(--sh);padding:12px;margin-bottom:12px;overflow-x:auto}
-.ctitle{font-size:12px;font-weight:800;color:var(--label2);margin:2px 4px 8px}
-.ctab{font-size:11.5px}
-.ctab .crow,.ctab .chead{min-width:0}
-.ctab .chead,.ctab .crow{display:grid;gap:4px;align-items:center;padding:7px 8px}
-.csum .chead,.csum .crow,.ccat .chead,.ccat .crow{grid-template-columns:1.6fr 1fr 1fr .85fr}
-.cmon .chead,.cmon .crow{grid-template-columns:1.1fr 1fr 1fr .8fr 1fr 1fr .8fr;min-width:560px}
-.ctab .chead{font-weight:800;color:var(--label2);font-size:10.5px}
-.ctab .crow{border-bottom:1px solid var(--sep)}
-.ctab .crow.total{font-weight:800;background:var(--fill2);border-top:2px solid var(--sep)}
 
-@media(max-width:520px){.ctab{font-size:10px}.ctab .crow,.ctab .chead{padding:6px 4px;gap:2px}}
+
+/* comparison tables reuse the pivot component with extra column sets */
+.pivot.p4 .phead,.pivot.p4 .prow{grid-template-columns:1.7fr .95fr .95fr .62fr}
+.pivot.p7 .phead,.pivot.p7 .prow{grid-template-columns:1fr .82fr .82fr .58fr .6fr .6fr .58fr}
+.pivot.p7 .prow,.pivot.p7 .phead{padding:11px 10px}
+.pivot.p7 .phead .n{white-space:normal;line-height:1.15}
+@media(max-width:560px){
+  .pivot.p4 .phead,.pivot.p4 .prow{grid-template-columns:1.5fr 1fr 1fr .7fr;padding:10px 8px}
+  .pivot.p7 .phead,.pivot.p7 .prow{grid-template-columns:1fr .82fr .82fr .55fr .62fr .62fr .55fr;padding:9px 5px;gap:2px}
+  .pivot.p7 .prow,.pivot.p4 .prow{font-size:9.6px}
+  .pivot.p7 .phead{font-size:8.6px}
+}
