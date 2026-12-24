@@ -517,14 +517,13 @@ function buildShareImage(){
   var selParts=[];
   var openKeys=Object.keys(state.open||{}).filter(function(k){ return state.open[k]; });
   // title must state the period the figures cover: the active filter first, then the open month
-  if(state.years.length) selParts.push(state.years.slice().sort().join(', '));
-  else selParts.push(T('title'));
-  if(openKeys.length===1){ var ok=openKeys[0]; selParts.push(monthName(+ok.slice(5,7)-1)); }
-  if(state.cats.length) selParts.push(catLabel());
+  selParts.push(T('title'));
   if(state.channel!=='all') selParts.push((rtl?CH_AR:CH_EN)[state.channel]);
+  if(state.cats.length) selParts.push(catLabel());
+  if(state.years.length) selParts.push(state.years.slice().sort().join(', '));
+  if(openKeys.length===1){ var ok=openKeys[0]; selParts.push(monthName(+ok.slice(5,7)-1)); }
   var headline = selParts.length ? selParts.join(' \u00b7 ') : T('title');
   var filters=[];
-  if(state.channel!=='all') filters.push(T('channel')+': '+(rtl?CH_AR:CH_EN)[state.channel]);
   if(state.cats.length) filters.push(T('items')+': '+catLabel());
 
   var pgImg=periodGrowth();
