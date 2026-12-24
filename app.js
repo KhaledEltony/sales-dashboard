@@ -11,12 +11,12 @@ var CH_AR={all:'الكل',obour:'العبور',direct:'بيع مباشر',retail
 var L={
  en:{title:'Shipments',channel:'Sales channel',items:'Items',year:'Year',allYears:'All years',yearsN:function(n){return n+' years';},allItems:'All items',itemsN:function(n){return n+' items';},
    download:'Download',share:'Share image',choose:'Choose file',from:'From',to:'to',growth:'Growth',
-   shipments:'Shipments',qty:'Quantity',value:'Value',month:'Month',day:'Date',unitQty:'boxes',
+   shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',month:'Month',day:'Date',unitQty:'boxes',
    unitVal:'IQD',unitDoc:'delivery documents',total:'Total',none:'—',nodata:'No data',clear:'Clear data',all:'All',clearBtn:'Clear',
    cats:'categories',dlDone:'File downloaded',refreshed:'Refreshed',parsed:'Rows',needFile:'Choose a file first',badFile:'Cannot read this file',sharing:'Image downloaded'},
  ar:{title:'الشيبمنتات',channel:'قناة البيع',items:'الأصناف',year:'السنة',allYears:'كل السنوات',yearsN:function(n){return n+' سنوات';},allItems:'كل الأصناف',itemsN:function(n){return n+' أصناف';},
    download:'تحميل ملف',share:'مشاركة الصورة',choose:'اختيار ملف',from:'من',to:'إلى',growth:'النمو',
-   shipments:'الشيبمنتات',qty:'الكمية',value:'القيمة',month:'الشهر',day:'التاريخ',unitQty:'علبة',
+   shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',month:'الشهر',day:'التاريخ',unitQty:'علبة',
    unitVal:'د.ع',unitDoc:'مستند تسليم',total:'الإجمالي',none:'—',nodata:'لا توجد بيانات',clear:'مسح البيانات',all:'الكل',clearBtn:'مسح',
    cats:'أصناف',dlDone:'تم تنزيل الملف',refreshed:'تم التحديث',parsed:'سطر',needFile:'اختر ملفاً أولاً',badFile:'تعذر قراءة الملف',sharing:'تم تنزيل الصورة'}
 };
@@ -216,9 +216,9 @@ function render(){
   el('period').innerHTML='<span>'+T('from')+' '+esc(dstr(from))+' '+T('to')+' '+esc(dstr(to))+'</span>'+
     '<span class="gchip '+(g==null?'':(g>=0?'up':'down'))+'">'+T('growth')+': '+(g==null?'—':pct(g))+'</span>';
   el('cards').innerHTML=
-    '<div class="bigcard"><span class="k">'+T('shipments')+'</span><span class="v num">'+fmt(a.total.trucks)+'</span><span class="u">'+T('unitDoc')+'</span></div>'+
-    '<div class="bigcard"><span class="k">'+T('qty')+'</span><span class="v num">'+fmt(a.total.qty)+'</span><span class="u">'+T('unitQty')+'</span></div>'+
-    '<div class="bigcard"><span class="k">'+T('value')+'</span><span class="v num">'+fmt(a.total.val)+'</span><span class="u">'+T('unitVal')+'</span></div>';
+    '<div class="bigcard"><span class="k">'+T('shipments')+'</span><span class="v num">'+fmt(a.total.trucks)+'</span></div>'+
+    '<div class="bigcard"><span class="k">'+T('qty')+'</span><span class="v num">'+fmt(a.total.qty)+'</span></div>'+
+    '<div class="bigcard"><span class="k">'+T('value')+'</span><span class="v num">'+fmt(a.total.val)+'</span></div>';
   var html='<div class="pivot">'+
     '<div class="phead"><div class="mcell">'+T('month')+'</div><div class="n">'+T('shipments')+'</div><div class="n">'+T('qty')+'</div><div class="n">'+T('value')+'</div><div class="n">'+T('growth')+'</div></div>';
   for(var mi=0;mi<a.months.length;mi++){
