@@ -329,3 +329,10 @@ body.compact .wrap{padding-top:6px}
   .pivot.p4 .phead .n,.pivot.p7 .phead .n{font-size:9px;white-space:normal;line-height:1.15;overflow-wrap:anywhere}
   .pivot.p4 .prow,.pivot.p7 .prow{font-size:10px}
 }
+
+@media(max-width:560px){
+  .prow.off .mcell{font-size:11px}
+  .prow.off .mcell b{font-size:11px;white-space:nowrap}
+  .drowp .mcell{font-size:10.5px}
+  .drowp .mcell b{font-size:10.5px;white-space:nowrap}
+}
