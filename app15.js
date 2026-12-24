@@ -90,8 +90,8 @@ function toDate(v){
   if(m) return new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));
   m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2})$/);
   if(m){ var a2=+m[1],b2=+m[2],y2=2000+(+m[3]);
-    if(a2>12){ return new Date(Date.UTC(y2,b2-1,a2)); }
-    return new Date(Date.UTC(y2,a2-1,b2)); }
+    if(b2>12&&a2<=12){ var t2=a2; a2=b2; b2=t2; }
+    return new Date(Date.UTC(y2,b2-1,a2)); }
   m=s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/);
   if(m){ var a=+m[1],b=+m[2]; return new Date(Date.UTC(+m[3],(a>12?b:(b>12?a:b))-1,(a>12?a:(b>12?b:a)))); }
   var d2=new Date(s); return isNaN(d2)?null:new Date(Date.UTC(d2.getFullYear(),d2.getMonth(),d2.getDate()));
