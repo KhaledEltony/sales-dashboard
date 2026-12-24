@@ -237,3 +237,7 @@ html[dir="rtl"] .hrow .catpanel{right:0;left:auto}
 .drowp .n{font-size:9.2px}
 .totalrow .n{font-size:9.4px}
 .phead .n{font-size:8.6px}
+/* v19: month label off the panel edge */
+.mrow .mcell{padding-inline-start:16px}
+.mrow .mcell .cv{margin-inline-end:8px;display:inline-block}
+.drowp .mcell{padding-inline-start:16px}
