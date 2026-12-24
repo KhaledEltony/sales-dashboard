@@ -464,10 +464,12 @@ function buildShareImage(){
   // headline: what is actually filtered / selected
   var selParts=[];
   var openKeys=Object.keys(state.open||{}).filter(function(k){ return state.open[k]; });
-  if(openKeys.length===1){ var ok=openKeys[0]; selParts.push(monthName(+ok.slice(5,7)-1)+' '+ok.slice(0,4)); }
+  // title must state the period the figures cover: the active filter first, then the open month
+  if(state.years.length) selParts.push(state.years.slice().sort().join(', '));
+  else selParts.push(T('title'));
+  if(openKeys.length===1){ var ok=openKeys[0]; selParts.push(monthName(+ok.slice(5,7)-1)); }
   if(state.cats.length) selParts.push(catLabel());
   if(state.channel!=='all') selParts.push((rtl?CH_AR:CH_EN)[state.channel]);
-  if(state.years.length && !openKeys.length) selParts.push(state.years.slice().sort().join(', '));
   var headline = selParts.length ? selParts.join(' \u00b7 ') : T('title');
   var filters=[];
   if(state.channel!=='all') filters.push(T('channel')+': '+(rtl?CH_AR:CH_EN)[state.channel]);
