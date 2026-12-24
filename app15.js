@@ -331,9 +331,12 @@ function render(){
   var box=el('content');
   if(!DATA){
     box.innerHTML=''; el('cards').innerHTML=''; el('period').textContent='';
-    el('emptyState').style.display='block'; showReset(false); return;
+    el('emptyState').style.display='block'; showReset(false);
+    if(el('hero')) el('hero').style.display='none';
+    return;
   }
   el('emptyState').style.display='none'; showReset(true);
+  if(el('hero')) el('hero').style.display='block';
   var a=applyOvr(agg(state.channel)); VIEW=a;
   var meta=DATA.meta||{};
   var ds=DATA.dates.slice().sort();
