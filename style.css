@@ -170,3 +170,10 @@ h2.sec{font-size:13px;font-weight:800;color:var(--label2);margin:18px 4px 8px}
 
 html[dir="ltr"] .phead .n,html[dir="ltr"] .prow .n{text-align:right}
 html[dir="ltr"] .mcell .cv{margin-inline-end:0;margin-inline-start:0}
+
+.totalrow{background:var(--fill2);font-weight:800;border-top:1px solid var(--sep)}
+.totalrow .mcell{font-weight:800}
+
+.drowp.fri{background:rgba(0,122,255,.08)}
+html[data-theme="dark"] .drowp.fri{background:rgba(10,132,255,.18)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .drowp.fri{background:rgba(10,132,255,.18)}}
