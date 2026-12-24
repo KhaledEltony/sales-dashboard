@@ -11,12 +11,12 @@ var CH_AR={all:'الكل',obour:'العبور',direct:'بيع مباشر',retail
 var L={
  en:{title:'Shipments',channel:'Sales channel',items:'Items',year:'Year',allYears:'All years',yearsN:function(n){return n+' years';},allItems:'All items',itemsN:function(n){return n+' items';},
    download:'Download',share:'Share image',choose:'Choose file',from:'From',to:'to',growth:'Growth',
-   shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',colS:'Shipments',colQ:'Qty',colV:'Value',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'Share',upload:'Upload',vsPrev:'vs previous period',editQ:'Apply this change?',editA:'Apply',editC:'Cancel',compact:'Compact view',vsPrevShort:'vs prev period',vsYoY:'vs same period last year',vsYoYShort:'vs last year',month:'Month',day:'Date',unitQty:'boxes',
+   shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',colS:'Shipments',colQ:'Qty',colV:'Value',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'Share',upload:'Upload',vsPrev:'vs previous period',hS:'Ship.',hQ:'Qty',hV:'Value',editQ:'Apply this change?',editA:'Apply',editC:'Cancel',compact:'Compact view',vsPrevShort:'vs prev period',vsYoY:'vs same period last year',vsYoYShort:'vs last year',month:'Month',day:'Date',unitQty:'boxes',
    unitVal:'IQD',unitDoc:'delivery documents',total:'Total',none:'—',nodata:'No data',clear:'Clear data',all:'All',clearBtn:'Clear',
    cats:'categories',dlDone:'File downloaded',refreshed:'Refreshed',parsed:'Rows',needFile:'Choose a file first',badFile:'Cannot read this file',sharing:'Image downloaded'},
  ar:{title:'الشيبمنتات',channel:'قناة البيع',items:'الأصناف',year:'السنة',allYears:'كل السنوات',yearsN:function(n){return n+' سنوات';},allItems:'كل الأصناف',itemsN:function(n){return n+' أصناف';},
    download:'تحميل ملف',share:'مشاركة الصورة',choose:'اختيار ملف',from:'من',to:'إلى',growth:'النمو',
-   shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',colS:'الشيبمنتات',colQ:'الكمية',colV:'القيمة',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'مشاركة',upload:'رفع ملف',vsPrev:'مقابل الفترة السابقة',editQ:'تأكيد التعديل؟',editA:'تأكيد',editC:'إلغاء',compact:'عرض مكثّف',vsPrevShort:'مقابل الفترة السابقة',vsYoY:'مقابل نفس الفترة من العام الماضي',vsYoYShort:'مقابل العام الماضي',month:'الشهر',day:'التاريخ',unitQty:'علبة',
+   shipments:'# of Shipments',qty:'Out Qty',value:'Value IQD',colS:'الشيبمنتات',colQ:'الكمية',colV:'القيمة',legend:'Shipments = # of Shipments\u00a0\u00a0 Quantity = Out Qty\u00a0\u00a0 Value = Value IQD',shareBtn:'مشاركة',upload:'رفع ملف',vsPrev:'مقابل الفترة السابقة',hS:'شيبمنت',hQ:'كمية',hV:'قيمة',editQ:'تأكيد التعديل؟',editA:'تأكيد',editC:'إلغاء',compact:'عرض مكثّف',vsPrevShort:'مقابل الفترة السابقة',vsYoY:'مقابل نفس الفترة من العام الماضي',vsYoYShort:'مقابل العام الماضي',month:'الشهر',day:'التاريخ',unitQty:'علبة',
    unitVal:'د.ع',unitDoc:'مستند تسليم',total:'الإجمالي',none:'—',nodata:'لا توجد بيانات',clear:'مسح البيانات',all:'الكل',clearBtn:'مسح',
    cats:'أصناف',dlDone:'تم تنزيل الملف',refreshed:'تم التحديث',parsed:'سطر',needFile:'اختر ملفاً أولاً',badFile:'تعذر قراءة الملف',sharing:'تم تنزيل الصورة'}
 };
@@ -325,7 +325,7 @@ function render(){
     '<div class="bigcard"><span class="v num">'+fmt(a.total.qty)+'</span>'+(pg?gline(a.total.qty,pg.base.qty):'')+'</div>'+
     '<div class="bigcard"><span class="v num">'+fmt(a.total.val)+'</span>'+(pg?gline(a.total.val,pg.base.val):'')+'</div>';
   var html='<div class="pivot">'+
-    '<div class="phead"><div class="mcell">'+T('month')+'</div><div class="n">'+T('shipments')+'</div><div class="n">'+T('qty')+'</div><div class="n">'+T('value')+'</div><div class="n">'+T('growth')+'</div></div>';
+    '<div class="phead"><div class="mcell">'+T('month')+'</div><div class="n">'+T('hS')+'</div><div class="n">'+T('hQ')+'</div><div class="n">'+T('hV')+'</div><div class="n">'+T('growth')+'</div></div>';
   for(var mi=0;mi<a.months.length;mi++){
     var m=a.months[mi], open=!!state.open[m.key];
     var gt=(m.growth==null)?'—':pct0(m.growth), gc=(m.growth==null)?'':(m.growth>=0?'up':'down');
