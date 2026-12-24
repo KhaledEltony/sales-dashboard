@@ -716,6 +716,7 @@ function applyLang(lang){
   document.documentElement.lang=lang;
   document.documentElement.dir=rtl?'rtl':'ltr';
   el('brand').textContent=T('title');
+  try{ document.title=T('title'); }catch(e){}
   if(el('lblChannel')) el('lblChannel').textContent=T('channel');
   if(el('lblCat')) el('lblCat').textContent=T('items');
   if(el('dlBtn')) el('dlBtn').textContent=T('download');
