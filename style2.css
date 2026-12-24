@@ -277,3 +277,6 @@ body.compact .wrap{padding-top:6px}
   .pivot .phead,.pivot .prow{grid-template-columns:102px 32px 58px 92px 34px !important}
   .pivot .phead .n{font-size:8px !important}
 }
+/* v23: month rows are buttons — force them to fill the table and share the grid */
+.pivot .mrow{width:100%;display:grid;border:0;font:inherit;text-align:start;box-sizing:border-box;margin:0}
+.pivot .mrow .n{text-align:end}
