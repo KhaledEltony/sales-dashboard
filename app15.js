@@ -158,13 +158,15 @@ function ds0(r){ return +DATA.dates[r[0]].slice(0,4); }
 function yearsInData(){ var s={},o=[]; for(var i=0;i<DATA.dates.length;i++){ var y=+DATA.dates[i].slice(0,4); if(!s[y]){s[y]=1;o.push(y);} } o.sort(function(a,b){return b-a;}); return o; }
 function agg(ch){
   var use=ch==='all'?null:CHCODE[ch];
-  var months={}, tot={val:0,qty:0,docs:{},n:0}, byYM={}, dayVal={};
+  var months={}, tot={val:0,qty:0,docs:{},n:0}, byYM={}, allYM={}, dayVal={};
   for(var i=0;i<DATA.rows.length;i++){
     var r=DATA.rows[i];
     if(use!==null&&r[2]!==use) continue;
     if(state.cats.length&&state.cats.indexOf(r[5])<0) continue;
+    var ds=DATA.dates[r[0]];
+    allYM[ds.slice(0,7)]=(allYM[ds.slice(0,7)]||0)+r[4];
     if(state.years.length&&state.years.indexOf(+ds0(r))<0) continue;
-    var ds=DATA.dates[r[0]], ym=ds.slice(0,7), dd=ds.slice(8,10);
+    var ym=ds.slice(0,7), dd=ds.slice(8,10);
     var m=months[ym]; if(!m){ m={val:0,qty:0,docs:{},days:{}}; months[ym]=m; }
     m.val+=r[4]; m.qty+=r[3]; m.docs[r[1]]=1;
     var d=m.days[dd]; if(!d){ d={val:0,qty:0,docs:{}}; m.days[dd]=d; }
@@ -185,13 +187,14 @@ function agg(ch){
       trucks:Object.keys(mo.docs).length,days:mo.days,growth:null});
   }
   list.sort(function(a,b){ return a.key<b.key?-1:1; });
-  for(var i2=1;i2<list.length;i2++){
-    var prev=list[i2-1].val;
-    list[i2].growth= prev>0?((list[i2].val-prev)/prev*100):null;
+  for(var i2=0;i2<list.length;i2++){
+    var mo2=list[i2], pyv=allYM[(mo2.y-1)+'-'+mo2.key.slice(5)];
+    if(pyv>0){ mo2.growth=((mo2.val-pyv)/pyv*100); mo2.yoy=true; }
+    else if(i2>0){ var prev=list[i2-1].val; mo2.growth= prev>0?((mo2.val-prev)/prev*100):null; }
   }
   list.sort(function(a,b){ return a.key<b.key?1:-1; });
   return {total:{val:tot.val,qty:tot.qty,trucks:Object.keys(tot.docs).length,lines:tot.n},
-          months:list,byYM:byYM,dayGrowth:dayGrowth};
+          months:list,byYM:byYM,allYM:allYM,dayGrowth:dayGrowth};
 }
 function applyOvr(a){
   var ov=state.ovr||{}, any=false;
@@ -229,17 +232,17 @@ function applyOvr(a){
 }
 function isoAdd(iso,days){ var d=new Date(iso+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+days); return d.toISOString().slice(0,10); }
 function isoYearBack(iso){ var d=new Date(iso+'T00:00:00Z'); d.setUTCFullYear(d.getUTCFullYear()-1); return d.toISOString().slice(0,10); }
-function inScope(r){
+function inScope(r,ignoreYear){
   var use=(state.channel==='all')?null:CHCODE[state.channel];
   if(use!==null&&r[2]!==use) return false;
   if(state.cats.length&&state.cats.indexOf(r[5])<0) return false;
-  if(state.years.length&&state.years.indexOf(+ds0(r))<0) return false;
+  if(!ignoreYear&&state.years.length&&state.years.indexOf(+ds0(r))<0) return false;
   return true;
 }
-function sumRange(f,t){
+function sumRange(f,t,ignoreYear){
   var s={val:0,qty:0,docs:{}};
   for(var i=0;i<DATA.rows.length;i++){
-    var r=DATA.rows[i]; if(!inScope(r)) continue;
+    var r=DATA.rows[i]; if(!inScope(r,ignoreYear)) continue;
     var ds=DATA.dates[r[0]]; if(ds<f||ds>t) continue;
     s.val+=r[4]; s.qty+=r[3]; s.docs[r[1]]=1;
   }
@@ -257,11 +260,11 @@ function periodGrowth(){
   }
   if(!min) return null;
   var days=Math.round((Date.parse(max)-Date.parse(min))/86400000)+1;
-  var py=sumRange(isoYearBack(min),isoYearBack(max));
+  var py=sumRange(isoYearBack(min),isoYearBack(max),true);
   var useYoY=(py.val>0||py.qty>0||py.trucks>0);
-  var base=useYoY?py:sumRange(isoAdd(min,-days),isoAdd(min,-1));
+  var base=useYoY?py:sumRange(isoAdd(min,-days),isoAdd(min,-1),true);
   function pc(c,b){ return b>0?((c-b)/b*100):null; }
-  return {days:days,label:useYoY?'yoy':'prev',base:base};
+  return {days:days,label:useYoY?'yoy':'prev',base:base,from:min,to:max};
 }
 function growthPct(cur,base){ return base>0?((cur-base)/base*100):null; }
 function totalGrowth(a){
@@ -288,6 +291,7 @@ function render(){
   var ds=DATA.dates.slice().sort();
   var from=meta.from||ds[0], to=meta.to||ds[ds.length-1];
   var pg=periodGrowth();
+  if(pg&&pg.from){ from=pg.from; to=pg.to; }
   var g=pg?growthPct(a.total.val,pg.base.val):null;
   var gLbl=pg?(pg.label==='yoy'?T('vsYoYShort'):T('vsPrevShort')):'';
   el('period').innerHTML='<span>'+T('from')+' '+esc(dstr(from))+' '+T('to')+' '+esc(dstr(to))+'</span>'+
