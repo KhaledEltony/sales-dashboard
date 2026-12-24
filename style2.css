@@ -340,3 +340,6 @@ body.compact .wrap{padding-top:6px}
 .prow.off .offone{grid-column:1/-1;text-align:center;white-space:nowrap;font-weight:800;letter-spacing:.02em;color:#F2F4F7}
 .prow.off .offone b{color:#F2F4F7}
 @media(max-width:560px){.prow.off .offone{font-size:11px}}
+
+/* OFF rows stay dark grey in both themes */
+.prow.off,.prow.off .mcell,.prow.off .mcell b,.prow.off .offone{background:#33383F!important;color:#F2F4F7!important}
