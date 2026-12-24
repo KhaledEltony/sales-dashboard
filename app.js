@@ -4,7 +4,8 @@ var MONTHS_AR=['يناير','فبراير','مارس','أبريل','مايو','�
 var WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 var CH={all:'الكل',obour:'العبور',direct:'بيع مباشر',retail:'بيع قطاعي'};
 var CHCODE={obour:0,direct:1,retail:2};
-var DATA=null, VIEW=null, state={channel:'all',open:{}};
+var CATS=['تمرية','بسكويت محشي وريو','كرواسون','كيك','نودلز','شعيرية','باستا','غير مصنف'];
+var DATA=null, VIEW=null, state={channel:'all',open:{},cats:[]};
 
 /* ---------- helpers ---------- */
 function fmt(n){ if(n==null||isNaN(n)) return '—'; return Math.round(n).toLocaleString('en-US'); }
@@ -40,7 +41,10 @@ var ALIAS={
   qty:['outquantity','outqty','quantity','qty','netquantity'],
   value:['itemlinetotal','linetotal','itemlinetotalvalue','linetotalvalue','total'],
   channel:['saleschannel','channel'],
-  price:['unitpriceindoc','unitprice','price']
+  price:['unitpriceindoc','unitprice','price'],
+  item:['itemcode','item','itemno'],
+  itemname:['itemname','description'],
+  itemcat:['itemcategory','category','itemgroupname']
 };
 function findCol(hdr,keys){ for(var i=0;i<hdr.length;i++){ if(keys.indexOf(norm(hdr[i]))>=0) return i; } return -1; }
 function toDate(v){
@@ -56,6 +60,21 @@ function toDate(v){
   var d2=new Date(s); return isNaN(d2)?null:new Date(Date.UTC(d2.getFullYear(),d2.getMonth(),d2.getDate()));
 }
 function isoOf(d){ return d.toISOString().slice(0,10); }
+function catIndex(code,name,catText){
+  var t=String(catText||'').trim();
+  if(t){ var i=CATS.indexOf(t); if(i>=0) return i; }
+  var c=String(code||'').toUpperCase(), n=String(name||'');
+  if(c.indexOf('FG')!==0) return CATS.length-1;
+  var g=parseInt(c.charAt(2),10), num=parseInt(c.replace(/[^0-9]/g,''),10);
+  if(isNaN(g)) return CATS.length-1;
+  if(g===1) return (num>=10011&&num<=10014)?CATS.length-1:CATS.indexOf('تمرية');
+  if(g===2) return CATS.indexOf('بسكويت محشي وريو');
+  if(g===3) return CATS.indexOf('كرواسون');
+  if(g===4) return CATS.indexOf('كيك');
+  if(g===5) return CATS.indexOf('نودلز');
+  if(g===6) return (/شعرية/.test(n)||/VERMICELLI/i.test(n)||/VERMICELLI/i.test(c))?CATS.indexOf('شعيرية'):CATS.indexOf('باستا');
+  return CATS.length-1;
+}
 function chanFromVendor(v){
   var s=String(v||'').trim().toUpperCase();
   var n=parseInt(s.replace(/[^0-9]/g,''),10);
@@ -86,7 +105,8 @@ function buildFromAOA(aoa){
   var hdr=aoa[hi];
   var cD=findCol(hdr,ALIAS.date), cDoc=findCol(hdr,ALIAS.doc), cV=findCol(hdr,ALIAS.vendor),
       cQ=findCol(hdr,ALIAS.qty), cVal=findCol(hdr,ALIAS.value), cCh=findCol(hdr,ALIAS.channel),
-      cPr=findCol(hdr,ALIAS.price);
+      cPr=findCol(hdr,ALIAS.price), cItem=findCol(hdr,ALIAS.item), cItemN=findCol(hdr,ALIAS.itemname),
+      cItemC=findCol(hdr,ALIAS.itemcat);
   if(cD<0||cDoc<0) throw new Error('الملف لا يحتوي على تاريخ الترحيل أو رقم المستند.');
   if(cVal<0&&cPr<0) throw new Error('الملف لا يحتوي على قيمة السطر أو سعر الوحدة.');
   var dateIdx={}, dates=[], docIdx={}, docs=[], rows=[];
@@ -110,7 +130,8 @@ function buildFromAOA(aoa){
     if(minD===null||ds<minD) minD=ds; if(maxD===null||ds>maxD) maxD=ds;
     var di=dateIdx[ds]; if(di===undefined){ di=dates.length; dateIdx[ds]=di; dates.push(ds); }
     var doi=docIdx[doc]; if(doi===undefined){ doi=docs.length; docIdx[doc]=doi; docs.push(doc); }
-    rows.push([di,doi,CHCODE[ch],qty,Math.round(val*100)/100]);
+    var cat=catIndex(cItem>=0?row2[cItem]:'', cItemN>=0?row2[cItemN]:'', cItemC>=0?row2[cItemC]:'');
+    rows.push([di,doi,CHCODE[ch],qty,Math.round(val*100)/100,cat]);
   }
   if(!rows.length) throw new Error('لم أجد سطوراً صالحة في الملف.');
   return {dates:dates,docs:docs,rows:rows,meta:{rows:rows.length,skipped:skipped,from:minD,to:maxD}};
@@ -140,6 +161,7 @@ function agg(ch){
   for(var i=0;i<DATA.rows.length;i++){
     var r=DATA.rows[i];
     if(use!==null&&r[2]!==use) continue;
+    if(state.cats.length&&state.cats.indexOf(r[5])<0) continue;
     var ds=DATA.dates[r[0]], ym=ds.slice(0,7), dd=ds.slice(8,10);
     var m=months[ym]; if(!m){ m={val:0,qty:0,docs:{},days:{}}; months[ym]=m; }
     m.val+=r[4]; m.qty+=r[3]; m.docs[r[1]]=1;
@@ -180,6 +202,7 @@ function render(){
   if(!DATA){ box.innerHTML=''; el('emptyState').style.display='block'; el('filebar').style.display='none'; return; }
   el('emptyState').style.display='none';
   var a=agg(state.channel); VIEW=a;
+  if(el('catBtn')) el('catBtn').textContent=catLabel();
   var meta=DATA.meta||{};
   // file bar
   var fb=el('filebar'); fb.style.display='flex';
@@ -335,6 +358,54 @@ async function clearData(){
   toast('تم المسح');
 }
 
+
+/* ---------- categories + download ---------- */
+function catLabel(){
+  if(!state.cats.length) return 'كل الأصناف';
+  if(state.cats.length===1) return CATS[state.cats[0]];
+  return state.cats.length+' أصناف';
+}
+function buildCatPanel(){
+  var p=el('catPanel'); if(!p) return;
+  var h='';
+  for(var i=0;i<CATS.length;i++){
+    h+='<label class="catitem"><input type="checkbox" data-ci="'+i+'"'+(state.cats.indexOf(i)>=0?' checked':'')+'><span>'+CATS[i]+'</span></label>';
+  }
+  h+='<div class="catrow"><button class="mini2" id="catAll">الكل</button><button class="mini2" id="catClear">مسح</button></div>';
+  p.innerHTML=h;
+  var boxes=p.querySelectorAll('input[data-ci]');
+  for(var j=0;j<boxes.length;j++){
+    boxes[j].addEventListener('change',function(){
+      var i=parseInt(this.getAttribute('data-ci'),10);
+      var k=state.cats.indexOf(i);
+      if(this.checked){ if(k<0) state.cats.push(i); } else if(k>=0){ state.cats.splice(k,1); }
+      el('catBtn').textContent=catLabel();
+      render();
+    });
+  }
+  el('catAll').addEventListener('click',function(){ state.cats=[]; buildCatPanel(); el('catBtn').textContent=catLabel(); render(); });
+  el('catClear').addEventListener('click',function(){ state.cats=[]; buildCatPanel(); el('catBtn').textContent=catLabel(); render(); });
+}
+function downloadCSV(){
+  if(!DATA){ toast('اختار ملف الأول'); return; }
+  var a=agg(state.channel);
+  var rows=[['المستوى','الفترة','الشيبمنت','الكمية','القيمة (د.ع)','النمو %']];
+  for(var i=0;i<a.months.length;i++){
+    var m=a.months[i];
+    rows.push(['شهر',MONTHS_AR[m.mi]+' '+m.y,m.trucks,m.qty,Math.round(m.val),m.growth==null?'':m.growth.toFixed(1)]);
+    var ks=Object.keys(m.days).sort();
+    for(var j=0;j<ks.length;j++){
+      var dk=ks[j], d=m.days[dk], iso=m.key+'-'+dk, g=a.dayGrowth[iso];
+      rows.push(['يوم',dk+'/'+String(m.mi+1).padStart(2,'0')+'/'+m.y,Object.keys(d.docs).length,d.qty,Math.round(d.val),g==null?'':g.toFixed(1)]);
+    }
+  }
+  rows.push(['الإجمالي','',a.total.trucks,a.total.qty,Math.round(a.total.val),'']);
+  var csv='\uFEFF'+rows.map(function(r){return r.map(function(c){var s=String(c==null?'':c);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}).join(',');}).join('\r\n');
+  var name='sales-'+((DATA.meta&&DATA.meta.to)||new Date().toISOString().slice(0,10))+'.csv';
+  downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),name);
+  toast('تم تنزيل '+name);
+}
+
 /* ---------- share image ---------- */
 function roundRect(x,rx,ry,rw,rh,r){
   if(x.roundRect){ x.beginPath(); x.roundRect(rx,ry,rw,rh,r); return; }
@@ -351,6 +422,7 @@ function fitFont(x,text,maxW,weight,size,family){
 }
 function buildShareImage(){
   var a=agg(state.channel); VIEW=a;
+  if(el('catBtn')) el('catBtn').textContent=catLabel();
   var meta=DATA.meta||{};
   var ds=DATA.dates.slice().sort();
   var from=meta.from||ds[0], to=meta.to||ds[ds.length-1];
@@ -437,6 +509,18 @@ function bindUI(){
   el('pickBtn').addEventListener('click',function(){ el('fileInput').click(); });
   el('pickBtn2').addEventListener('click',function(){ el('fileInput').click(); });
   el('shareBtn').addEventListener('click',shareImage);
+  el('dlBtn').addEventListener('click',downloadCSV);
+  el('catBtn').addEventListener('click',function(e){
+    e.stopPropagation();
+    var p=el('catPanel');
+    p.style.display = (p.style.display==='block')?'none':'block';
+  });
+  document.addEventListener('click',function(e){
+    var p=el('catPanel'); if(!p||p.style.display!=='block') return;
+    if(p.contains(e.target)||e.target.id==='catBtn') return;
+    p.style.display='none';
+  });
+  buildCatPanel();
   el('channel').addEventListener('change',function(){ state.channel=this.value; render(); });
   el('refreshBtn').addEventListener('click',async function(){
     var b=this; b.classList.add('spin'); setTimeout(function(){b.classList.remove('spin');},700);

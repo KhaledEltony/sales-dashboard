@@ -152,3 +152,15 @@ h2.sec{font-size:13px;font-weight:800;color:var(--label2);margin:18px 4px 8px}
 .gcell.down{color:var(--red)}
 .drowp .mcell{font-size:12px}
 .drowp .mcell b{font-weight:700}
+/* categories + download */
+.selbtn{width:100%;text-align:right;border:1px solid var(--glass-brd);border-radius:17px;background:var(--glass);
+  color:var(--label);font:inherit;font-weight:700;font-size:15px;padding:12px 16px;cursor:pointer;box-shadow:var(--sh);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.catpanel{position:absolute;top:calc(100% + 6px);right:0;left:0;z-index:80;background:var(--card);
+  border:1px solid var(--glass-brd);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.2);padding:8px;max-height:300px;overflow:auto}
+.catitem{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer}
+.catitem:active{background:var(--fill2)}
+.catitem input{width:20px;height:20px;accent-color:var(--blue)}
+.catrow{display:flex;gap:8px;padding:8px 4px 2px;border-top:1px solid var(--sep);margin-top:4px}
+.mini2{flex:1;height:38px;border:0;border-radius:12px;background:var(--fill);color:var(--blue);font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.dlbtn{height:44px;padding:0 14px;border-radius:15px;border:0;background:var(--fill);color:var(--blue);font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;flex:none;white-space:nowrap}

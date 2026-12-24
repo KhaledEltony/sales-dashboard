@@ -25,6 +25,14 @@
       </select>
     </div>
   </div>
+  <div class="filter">
+    <label>الأصناف</label>
+    <div class="selwrap">
+      <button class="selbtn" id="catBtn" aria-haspopup="true">كل الأصناف</button>
+      <div class="catpanel" id="catPanel" style="display:none"></div>
+    </div>
+    <button class="dlbtn" id="dlBtn" title="تحميل الجدول الحالي كملف CSV">تحميل ملف</button>
+  </div>
   <div class="filebar" id="filebar" style="display:none"></div>
   <div class="card empty" id="emptyState" style="display:none">
     <div class="e1">&#128202;</div>
@@ -37,7 +45,7 @@
 </div>
 <div class="bottombar">
   <button class="cta" id="shareBtn"><span>&#10548;</span> مشاركة الصورة</button>
-  <button class="pillbtn" id="pickBtn">تحميل ملف</button>
+  <button class="pillbtn" id="pickBtn">اختيار ملف</button>
 </div>
 <div class="loading" id="loading"><div class="box"><span class="sp"></span> جاري تحليل الملف…</div></div>
 <div class="toast" id="toast"></div>
