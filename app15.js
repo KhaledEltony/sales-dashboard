@@ -351,6 +351,7 @@ function cmpYears(){
   if(all.length>=2) return [all[all.length-2],all[all.length-1]];
   return [null,null];
 }
+function gcv(base,cur){ if(!base) return null; return (cur-base)/base*100; }
 function gpct(a,b){ return (b>0)?((a-b)/b*100):null; }
 function cmpData(){
   var yy=cmpYears(), y1=yy[0], y2=yy[1];
