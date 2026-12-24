@@ -286,7 +286,7 @@ function buildYearPanel(){
     bx[j].addEventListener('change',function(){
       var y=parseInt(this.getAttribute('data-yi'),10), k=state.years.indexOf(y);
       if(this.checked){ if(k<0) state.years.push(y); } else if(k>=0){ state.years.splice(k,1); }
-      el('yearBtn').textContent=yearLabel(); render();
+      if(el('yearBtn')) el('yearBtn').textContent=yearLabel(); render();
     });
   }
   el('yearAll').addEventListener('click',function(){ state.years=[]; buildYearPanel(); el('yearBtn').textContent=yearLabel(); render(); });
@@ -453,7 +453,7 @@ function applyLang(lang){
   el('lblChannel').textContent=T('channel');
   el('lblCat').textContent=T('items');
   el('dlBtn').textContent=T('download');
-  el('lblYear').textContent=T('year');
+  if(el('lblYear')) el('lblYear').textContent=T('year');
   el('shareLbl').textContent=T('share');
   el('pickBtn').textContent=T('choose');
   el('pickBtn2').textContent=T('choose');
@@ -463,7 +463,7 @@ function applyLang(lang){
   buildCatPanel();
   el('catBtn').textContent=catLabel();
   buildYearPanel();
-  el('yearBtn').textContent=yearLabel();
+  if(el('yearBtn')) el('yearBtn').textContent=yearLabel();
   render();
 }
 async function loadStored(){
@@ -504,15 +504,16 @@ async function handleFile(file){
   }catch(err){ toast(T('badFile')); console.warn(err); }
   finally{ el('loading').style.display='none'; }
 }
+function on(id,ev,fn){ var e=el(id); if(e) e.addEventListener(ev,fn); }
 function bindUI(){
-  el('fileInput').addEventListener('change',function(){ if(this.files&&this.files[0]) handleFile(this.files[0]); this.value=''; });
-  el('pickBtn').addEventListener('click',function(){ el('fileInput').click(); });
-  el('pickBtn2').addEventListener('click',function(){ el('fileInput').click(); });
-  el('shareBtn').addEventListener('click',shareImage);
-  el('dlBtn').addEventListener('click',downloadCSV);
-  el('langBtn').addEventListener('click',function(){ applyLang(state.lang==='ar'?'en':'ar'); });
-  el('yearBtn').addEventListener('click',function(e){ e.stopPropagation(); var p=el('yearPanel'); p.style.display=(p.style.display==='block')?'none':'block'; });
-  el('catBtn').addEventListener('click',function(e){ e.stopPropagation(); var p=el('catPanel'); p.style.display=(p.style.display==='block')?'none':'block'; });
+  on('fileInput','change',function(){ if(this.files&&this.files[0]) handleFile(this.files[0]); this.value=''; });
+  on('pickBtn','click',function(){ el('fileInput').click(); });
+  on('pickBtn2','click',function(){ el('fileInput').click(); });
+  on('shareBtn','click',shareImage);
+  on('dlBtn','click',downloadCSV);
+  on('langBtn','click',function(){ applyLang(state.lang==='ar'?'en':'ar'); });
+  on('yearBtn','click',function(e){ e.stopPropagation(); var p=el('yearPanel'); p.style.display=(p.style.display==='block')?'none':'block'; });
+  on('catBtn','click',function(e){ e.stopPropagation(); var p=el('catPanel'); p.style.display=(p.style.display==='block')?'none':'block'; });
   document.addEventListener('click',function(e){
     ['catPanel','yearPanel'].forEach(function(id){
       var p=el(id); if(!p||p.style.display!=='block') return;
@@ -520,14 +521,14 @@ function bindUI(){
       p.style.display='none';
     });
   });
-  el('channel').addEventListener('change',function(){ state.channel=this.value; render(); });
-  el('refreshBtn').addEventListener('click',async function(){
+  on('channel','change',function(){ state.channel=this.value; render(); });
+  on('refreshBtn','click',async function(){
     var b=this; b.classList.add('spin'); setTimeout(function(){b.classList.remove('spin');},700);
     var ok=false; try{ ok=await loadStored(); }catch(e){}
     if(!ok&&typeof SEED!=='undefined'&&SEED) DATA=SEED;
     if(DATA){ render(); toast(T('refreshed')); }
   });
-  el('themeBtn').addEventListener('click',function(){
+  on('themeBtn','click',function(){
     var cur=document.documentElement.getAttribute('data-theme');
     if(!cur) cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
     var nxt=cur==='dark'?'light':'dark';
