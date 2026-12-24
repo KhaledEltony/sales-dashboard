@@ -372,56 +372,60 @@ function cmpData(){
   return res;
 }
 function gcell(g){ return '<div class="n num '+(g==null?'':(g>=0?'up':'down'))+'">'+(g==null?'\u2014':pct(g))+'</div>'; }
+function cmpCard(k,v){ return '<div class="bigcard"><span class="k">'+esc(k)+'</span><span class="v num">'+esc(v)+'</span></div>'; }
+function cmpGcell(g){ var t=(g==null?'\u2014':pct0(g)), c=(g==null?'':(g>=0?'up':'down'));
+  return '<div class="n num gcell '+c+'">'+t+'</div>'; }
+function cmpHead4(a,b){ return '<div class="phead"><div class="mcell">'+esc(T('catCol'))+'</div><div class="n">'+esc(a)+'</div><div class="n">'+esc(b)+'</div><div class="n">'+esc(T('growthPct'))+'</div></div>'; }
 function cmpSum(c){
-  var h='<div class="ctab csum"><div class="chead"><div></div><div class="n">'+c.y1+'</div><div class="n">'+c.y2+'</div><div class="n">'+esc(T('growthPct'))+'</div></div>';
-  h+='<div class="crow"><div>'+esc(T('valIQD'))+'</div><div class="n num">'+fmt(Math.round(c.t1.v))+'</div><div class="n num">'+fmt(Math.round(c.t2.v))+'</div>'+gcell(gpct(c.t2.v,c.t1.v))+'</div>';
-  h+='<div class="crow"><div>'+esc(T('qtyLbl'))+'</div><div class="n num">'+fmt(c.t1.q)+'</div><div class="n num">'+fmt(c.t2.q)+'</div>'+gcell(gpct(c.t2.q,c.t1.q))+'</div>';
-  return h+'</div>';
-}
-function cmpRows(c,kind){
-  var rows=[];
-  for(var k in c.cat){ if(!c.cat.hasOwnProperty(k)) continue;
-    var o=c.cat[k], a=(kind==='v')?o.v1:o.q1, b=(kind==='v')?o.v2:o.q2;
-    if(a===0&&b===0) continue;
-    rows.push({i:+k,name:catName(+k),a:a,b:b,g:gpct(b,a)});
-  }
-  rows.sort(function(x,y){
-    if(x.g==null&&y.g==null) return y.b-x.b;
-    if(x.g==null) return 1;
-    if(y.g==null) return -1;
-    return y.g-x.g;
-  });
-  return rows;
+  var gv=gcv(c.t1.v,c.t2.v), gq=gcv(c.t1.q,c.t2.q);
+  return '<div class="hero"><div class="period"><span>'+esc(String(c.y1)+' \u2014 '+String(c.y2))+'</span></div>'+
+    '<div class="cards3">'+
+      cmpCard(T('valIQD')+' '+c.y1, fmt(Math.round(c.t1.v)))+
+      cmpCard(T('valIQD')+' '+c.y2, fmt(Math.round(c.t2.v)))+
+      cmpCard(T('growthPct'), (gv==null?'\u2014':pct0(gv)))+
+    '</div>'+
+    '<div class="cards3">'+
+      cmpCard(T('qtyLbl')+' '+c.y1, fmt(c.t1.q))+
+      cmpCard(T('qtyLbl')+' '+c.y2, fmt(c.t2.q))+
+      cmpCard(T('growthPct'), (gq==null?'\u2014':pct0(gq)))+
+    '</div></div>';
 }
 function cmpCat(c,kind){
   var rows=cmpRows(c,kind);
   var lbl=(kind==='v')?T('value'):T('qtyLbl');
-  var h='<div class="ctab ccat"><div class="chead"><div>'+esc(T('catCol'))+'</div><div class="n">'+esc(lbl+' '+c.y1)+'</div><div class="n">'+esc(lbl+' '+c.y2)+'</div><div class="n">'+esc(T('growthPct'))+'</div></div>';
+  var h='<div class="pivot p4">'+cmpHead4(lbl+' '+c.y1, lbl+' '+c.y2);
   for(var j=0;j<rows.length;j++){
     var r=rows[j];
-    h+='<div class="crow"><div>'+esc(r.name)+'</div><div class="n num">'+fmt(Math.round(r.a))+'</div><div class="n num">'+fmt(Math.round(r.b))+'</div>'+gcell(r.g)+'</div>';
+    h+='<div class="prow"><div class="mcell">'+esc(r.name)+'</div><div class="n num">'+fmt(Math.round(r.a))+'</div><div class="n num">'+fmt(Math.round(r.b))+'</div>'+cmpGcell(r.g)+'</div>';
   }
   var ta=(kind==='v')?c.t1.v:c.t1.q, tb=(kind==='v')?c.t2.v:c.t2.q;
-  h+='<div class="crow total"><div>'+esc(T('totalRow'))+'</div><div class="n num">'+fmt(Math.round(ta))+'</div><div class="n num">'+fmt(Math.round(tb))+'</div>'+gcell(gpct(tb,ta))+'</div>';
+  h+='<div class="prow totalrow"><div class="mcell">'+esc(T('totalRow'))+'</div><div class="n num">'+fmt(Math.round(ta))+'</div><div class="n num">'+fmt(Math.round(tb))+'</div>'+cmpGcell(gpct(tb,ta))+'</div>';
   return h+'</div>';
 }
 function cmpMon(c){
-  var h='<div class="ctab cmon"><div class="chead"><div>'+esc(T('month'))+'</div><div class="n">'+esc(T('value')+' '+c.y1)+'</div><div class="n">'+esc(T('value')+' '+c.y2)+'</div><div class="n">'+esc(T('growthPct'))+'</div><div class="n">'+esc(T('qtyLbl')+' '+c.y1)+'</div><div class="n">'+esc(T('qtyLbl')+' '+c.y2)+'</div><div class="n">'+esc(T('growthPct'))+'</div></div>';
+  var h='<div class="pivot p7"><div class="phead"><div class="mcell">'+esc(T('month'))+'</div>'+
+    '<div class="n">'+esc(T('value')+' '+c.y1)+'</div><div class="n">'+esc(T('value')+' '+c.y2)+'</div><div class="n">'+esc(T('growthPct'))+'</div>'+
+    '<div class="n">'+esc(T('qtyLbl')+' '+c.y1)+'</div><div class="n">'+esc(T('qtyLbl')+' '+c.y2)+'</div><div class="n">'+esc(T('growthPct'))+'</div></div>';
   for(var m=0;m<12;m++){
     var o=c.mon[m];
-    h+='<div class="crow"><div>'+esc(monthName(m))+'</div><div class="n num">'+fmt(Math.round(o.v1))+'</div><div class="n num">'+fmt(Math.round(o.v2))+'</div>'+gcell(gpct(o.v2,o.v1))+'<div class="n num">'+fmt(o.q1)+'</div><div class="n num">'+fmt(o.q2)+'</div>'+gcell(gpct(o.q2,o.q1))+'</div>';
+    h+='<div class="prow"><div class="mcell">'+esc(monthName(m))+'</div>'+
+      '<div class="n num">'+fmt(Math.round(o.v1))+'</div><div class="n num">'+fmt(Math.round(o.v2))+'</div>'+cmpGcell(gcv(o.v1,o.v2))+
+      '<div class="n num">'+fmt(Math.round(o.q1))+'</div><div class="n num">'+fmt(Math.round(o.q2))+'</div>'+cmpGcell(gcv(o.q1,o.q2))+'</div>';
   }
-  h+='<div class="crow total"><div>'+esc(T('totalRow'))+'</div><div class="n num">'+fmt(Math.round(c.t1.v))+'</div><div class="n num">'+fmt(Math.round(c.t2.v))+'</div>'+gcell(gpct(c.t2.v,c.t1.v))+'<div class="n num">'+fmt(c.t1.q)+'</div><div class="n num">'+fmt(c.t2.q)+'</div>'+gcell(gpct(c.t2.q,c.t1.q))+'</div>';
+  h+='<div class="prow totalrow"><div class="mcell">'+esc(T('totalRow'))+'</div>'+
+    '<div class="n num">'+fmt(Math.round(c.t1.v))+'</div><div class="n num">'+fmt(Math.round(c.t2.v))+'</div>'+cmpGcell(gcv(c.t1.v,c.t2.v))+
+    '<div class="n num">'+fmt(Math.round(c.t1.q))+'</div><div class="n num">'+fmt(Math.round(c.t2.q))+'</div>'+cmpGcell(gcv(c.t1.q,c.t2.q))+'</div>';
   return h+'</div>';
 }
 function renderCmp(){
   var c=cmpData();
   var h='';
-  h+='<div class="cblock"><div class="ctitle">'+esc(T('summary'))+'</div>'+cmpSum(c)+'</div>';
-  h+='<div class="cblock"><div class="ctitle">'+esc(T('valByCat'))+'</div>'+cmpCat(c,'v')+'</div>';
-  h+='<div class="cblock"><div class="ctitle">'+esc(T('qtyByCat'))+'</div>'+cmpCat(c,'q')+'</div>';
-  h+='<div class="cblock"><div class="ctitle">'+esc(T('monthsCmp'))+'</div>'+cmpMon(c)+'</div>';
+  h+=cmpSum(c);
+  h+='<div class="gbasis">'+esc(T('valByCat'))+'</div>'+cmpCat(c,'v');
+  h+='<div class="gbasis">'+esc(T('qtyByCat'))+'</div>'+cmpCat(c,'q');
+  h+='<div class="gbasis">'+esc(T('monthsCmp'))+'</div>'+cmpMon(c);
   el('content').innerHTML=h;
+  fitHero();
 }
 function render(){
   var box=el('content');
