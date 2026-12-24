@@ -450,12 +450,12 @@ function buildShareImage(){
   if(openKeys.length===1){ var ok=openKeys[0]; selParts.push(monthName(+ok.slice(5,7)-1)+' '+ok.slice(0,4)); }
   if(state.cats.length) selParts.push(catLabel());
   if(state.channel!=='all') selParts.push((rtl?CH_AR:CH_EN)[state.channel]);
-  if(state.years.length) selParts.push(state.years.slice().sort().join(', '));
+  if(state.years.length && !openKeys.length) selParts.push(state.years.slice().sort().join(', '));
   var headline = selParts.length ? selParts.join(' \u00b7 ') : T('title');
   var filters=[];
   if(state.channel!=='all') filters.push(T('channel')+': '+(rtl?CH_AR:CH_EN)[state.channel]);
   if(state.cats.length) filters.push(T('items')+': '+catLabel());
-  if(state.years.length) filters.push(T('year')+': '+state.years.slice().sort().join(', '));
+
   var rows=[], MAXROWS=200;
   for(var i=0;i<a.months.length;i++){
     var m=a.months[i];
@@ -500,7 +500,7 @@ function buildShareImage(){
   }
   x.textAlign=rtl?'right':'left';
   // table: plain rows, no card
-  var ty=tabTop, tw=W-112, colG=112, colV=272, colQ=192, colT=132;
+  var ty=tabTop, tw=W-112, colG=104, colV=252, colQ=168, colT=124;
   var xG=rtl?(56+colG-16):(56+tw-colG+16), xV=rtl?(56+colG+colV-16):(56+tw-colG-colV+16),
       xQ=rtl?(56+colG+colV+colQ-16):(56+tw-colG-colV-colQ+16), xS=rtl?(56+colG+colV+colQ+colT-16):(56+tw-colG-colV-colQ-colT+16),
       xM=rtl?(56+tw-24):56;
@@ -522,9 +522,11 @@ function buildShareImage(){
     if(r.t==='m'||r.t==='t'){ gt=(r.m.growth==null)?'\u2014':pct0(r.m.growth); gc2=r.m.growth; }
     else { var dg=a.dayGrowth[r.m.key+'-'+r.dk]; gt=(dg==null)?'\u2014':pct0(dg); gc2=dg; }
     x.font=(r.t==='m'?'700 24px ':'600 22px ')+FAM;
+    var monthMax=Math.abs(xS-xM)-24;
     var label=(r.t==='d')?(WDS[state.lang][new Date(Date.UTC(r.m.y,r.m.mi,+r.dk)).getUTCDay()]+' '+r.dk+'/'+String(r.m.mi+1).padStart(2,'0')+'/'+r.m.y)
              :(r.t==='t'?T('total'):(monthName(r.m.mi)+' '+r.m.y));
-    x.fillText(r.t==='d'?('   '+label):label, xM, ry+36);
+    if(r.t==='d'){ x.font='600 22px '+FAM; x.fillText('   '+label, xM, ry+36); }
+    else { fitFont(x,label,monthMax,'700',24,FAM); x.fillText(label, xM, ry+36); }
     x.font='600 22px '+FAM;
     var tr=(r.t==='d')?((r.d.ships!=null)?r.d.ships:Object.keys(r.d.docs).length):r.m.trucks;
     var qv=(r.t==='d')?r.d.qty:r.m.qty, vl=(r.t==='d')?r.d.val:r.m.val;
