@@ -550,7 +550,8 @@ function buildShareImage(){
       x.fillStyle=isMonth?'rgba(255,255,255,.95)':'#5B6478'; x.font='700 22px '+FAM;
       x.fillText(state.open[r.m.key]?'\u25be':'\u25b8', xM, ry+36);
       x.fillStyle=isMonth?'#FFFFFF':'#0B1220';
-      fitFont(x,label,monthMax-30,'700',24,FAM); x.fillText(label, xM+24, ry+36);
+      var lx=rtl?(xM-24):(xM+24);
+      fitFont(x,label,monthMax-30,'700',24,FAM); x.fillText(label, lx, ry+36);
     }
     x.font='600 22px '+FAM;
     var tr=(r.t==='d')?((r.d.ships!=null)?r.d.ships:Object.keys(r.d.docs).length):r.m.trucks;
