@@ -1062,14 +1062,7 @@ function shareImage(){
     var fname='shipments-'+(DATA.meta&&DATA.meta.to?DATA.meta.to:'')+'.png';
     c.toBlob(function(blob){
       if(!blob){ return; }
-      var file=null;
-      try{ file=new File([blob],fname,{type:'image/png'}); }catch(e){}
-      if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
-        navigator.share({files:[file],title:T('title')}).catch(function(err){
-          if(err&&err.name==='AbortError') return;
-          downloadBlob(blob,fname); toast(T('sharing'));
-        });
-      } else { downloadBlob(blob,fname); toast(T('sharing')); }
+      downloadBlob(blob,fname); toast(T('sharing'));
     },'image/png');
   }catch(e){ console.warn(e); }
 }
